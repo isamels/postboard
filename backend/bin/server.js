@@ -1,10 +1,21 @@
-const express = require("express");
-const cors = require("cors");
-const appController = require("../controllers/appController");
+import cors from "cors";
+import express from "express";
+import { accountRouter } from "../controllers/AccountController.js";
+import { router as appController } from "../controllers/appController.js";
+import { router as commentController } from "../controllers/CommentController.js";
+import { router as communityController } from "../controllers/CommunityController.js";
+import { router as curationController } from "../controllers/CurationController.js";
+import { router as curationItemController } from "../controllers/CurationItemController.js";
+import { router as keyboardController } from "../controllers/KeyboardController.js";
+import { router as marketplaceItemController } from "../controllers/MarketplaceItemController.js";
+import { router as originalController } from "../controllers/OriginalController.js";
+import { router as privateMessageController } from "../controllers/PrivateMessageController.js";
+import { router as repostController } from "../controllers/RepostController.js";
 
 // Load environment variables from .env file
 // Ensure your .env file has the required database credentials.
-const loadEnvFile = require("../utils/envUtil");
+import loadEnvFile from "../utils/envUtil.js";
+
 const envVariables = loadEnvFile("./.env");
 
 const app = express();
@@ -24,9 +35,19 @@ app.use(cors());
 
 // mount the router
 app.use("/", appController);
+app.use("/accounts", accountRouter);
+app.use("/keyboards", keyboardController);
+app.use("/communities", communityController);
+app.use("/originals", originalController);
+app.use("/reposts", repostController);
+app.use("/comments", commentController);
+app.use("/curations", curationController);
+app.use("/curation-items", curationItemController);
+app.use("/marketplace-items", marketplaceItemController);
+app.use("/private-messages", privateMessageController);
 
 // ----------------------------------------------------------
 // Starting the server
 app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}/`);
+	console.log(`Server running at http://localhost:${PORT}/`);
 });
