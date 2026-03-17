@@ -48,6 +48,9 @@ CREATE TABLE PostPopularity (
 CREATE TABLE Repost (
     postId         INTEGER PRIMARY KEY,
     originalPostId INTEGER NOT NULL,
+    FOREIGN KEY ( postId )
+        REFERENCES Post ( postId )
+            ON DELETE CASCADE,
     FOREIGN KEY ( originalPostId )
         REFERENCES Post ( postId )
             ON DELETE CASCADE
@@ -55,6 +58,9 @@ CREATE TABLE Repost (
 
 CREATE TABLE Original (
     postId   INTEGER PRIMARY KEY,
+    FOREIGN KEY ( postId )
+        REFERENCES Post ( postId )
+            ON DELETE CASCADE,
     textBody VARCHAR(255),
     media    BLOB
 );
