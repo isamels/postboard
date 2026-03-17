@@ -1,21 +1,24 @@
 {
-  "name": "backend",
-  "version": "1.0.0",
-  "description": "Please refer to the [sample project setup instructions here](https://www.students.cs.ubc.ca/~cs-304/resources/javascript-oracle-resources/node-setup.html#remote-deploy-item) for more in-depth instructions.",
-  "main": "appController.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "devDependencies": {
-    "express": "^5.2.1",
-    "oracledb": "^6.10.0"
-  },
-  "dependencies": {
-    "cors": "^2.8.6"
-  }
+	"name": "backend",
+	"version": "1.0.0",
+	"description": "Please refer to the [sample project setup instructions here](https://www.students.cs.ubc.ca/~cs-304/resources/javascript-oracle-resources/node-setup.html#remote-deploy-item) for more in-depth instructions.",
+	"main": "appController.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"start": "node bin/server.js",
+		"dev": "node --watch bin/server.js"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"devDependencies": {
+		"nodemon": "^3.1.14",
+		"prettier": "^3.8.1",
+		"prettier-plugin-organize-imports": "^4.3.0"
+	},
+	"dependencies": {
+		"cors": "^2.8.6",
+		"express": "^5.2.1",
+		"oracledb": "^6.10.0"
+	}
 }
