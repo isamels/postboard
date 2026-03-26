@@ -1,5 +1,5 @@
 import { Post } from "../models";
-import { withOracleDB } from "../services/appService";
+import { withOracleDB } from "../db/index.js";
 
 export const getPosts = async (postId = null) => {
 	return withOracleDB(async (connection) => {
