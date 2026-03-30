@@ -72,7 +72,7 @@ export const getReposts = async () => {
 					TITLE,
 					ACCOUNTID,
 					COMMUNITYID,
-					ORIGINALPOSTID r
+					ORIGINALPOSTID
 			 FROM POST p,
 				  REPOST r
 			 WHERE p.POSTID = r.POSTID`
