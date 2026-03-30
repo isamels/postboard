@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 export const Card = ({ link, title, text, imgUrl }) => {
 	return (
 		<a
