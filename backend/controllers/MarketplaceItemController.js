@@ -45,13 +45,14 @@ router.get("/", async (req, res) => {
 
 router.put("/:id", async (req, res) => {
 	const { id } = req.params;
-	const { title, description, price } = req.body;
+	const { title, description, price, keyboardId } = req.body;
 
 	const updateResult = await updateMarketplaceItem(
 		id,
 		title,
 		description,
-		price
+		price,
+		keyboardId
 	);
 
 	if (updateResult) {
