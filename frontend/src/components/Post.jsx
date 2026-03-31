@@ -3,11 +3,11 @@ export const Post = ({ postId, timePosted, views, title, account, community, tex
   
   return (
 		<a
-			href={"/posts/" + postId}
+			href={"/posts/" + postId + "?repost=" + !!originalPostId}
 			className={"card text-decoration-none"}
 			style={{ width: "18rem" }}
 		>
-			<img src={media} className="card-img-top" alt="Picture of a keyboard" />
+			<img src={media} className="card-img-top"/>
 			<div className="card-body">
 				<h5 className="card-title">{title}</h5>
 				<p className="card-text">{text}</p>
