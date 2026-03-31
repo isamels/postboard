@@ -1,6 +1,8 @@
 import { withOracleDB } from "../db/index.js";
 import { PrivateMessage } from "../models/PrivateMessage.js";
 import { getRandomInt } from "../utils/numberUtil.js";
+import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import oracledb from 'oracledb';
 
 // TODO: i think isRead makes it unnecessarily complicated...
 //      if want to keep, then it needs to be set to true in GET requests
@@ -47,4 +49,49 @@ export const getMessagesWithUser = async (fromId, toId) => {
 	}).catch(() => {
 		return [];
 	});
+};
+
+export const getProjectedPrivateMessages = async (selectedColumns) => {
+    return await withOracleDB(async (connection) => {
+        const validColumns = ["MESSAGEID", "TIMESENT", "TEXTCONTENT", "ISREAD", "SENDERID", "RECEIVERID"];
+        const checkedColumns = selectedColumns.map(col => col.toUpperCase()).filter(col => validColumns.includes(col));
+
+        if (checkedColumns.length == 0) throw new Error('invalid columns to project');
+        const queryColumns = checkedColumns.join(", ");
+
+		const result = await connection.execute(
+			`SELECT ${queryColumns}
+			 FROM PRIVATEMESSAGE`,
+			[],
+			{ autoCommit: true }
+		);
+
+		return { success: true, result: result.rows };
+	}).catch((err) => {
+		return { success: false, error: err.message };
+	});
+};
+
+// TODO: allow selection on time?
+export const getSelectedPrivateMessages = async (selectionQuery) => {
+    return await withOracleDB(async (connection) => {
+        const validMCols = ["MESSAGEID", "SENDERID", "RECEIVERID", "ISREAD"];
+        const validSCols = ["TEXTCONTENT"];
+        const indexObj = { count: 0 };
+        const bindParams = {};
+
+        const queryTree = buildSelectionTree(selectionQuery, validMCols, validSCols);
+        const whereClause = queryTree.toSql(indexObj, bindParams);
+        const result = await connection.execute(
+            `SELECT * 
+            FROM PRIVATEMESSAGE
+            ${whereClause ? 'WHERE ' + whereClause : ''}`,
+            bindParams,
+            { outFormat : oracledb.OUT_FORMAT_OBJECT }
+        );
+        
+        return { success: true, data: result.rows };
+    }).catch((err) => {
+        return { success: false, error: err.message };
+    });
 };

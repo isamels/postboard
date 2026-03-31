@@ -1,6 +1,8 @@
 import { withOracleDB } from "../db/index.js";
 import { Account } from "../models/Account.js";
 import { getRandomInt } from "../utils/numberUtil.js";
+import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import oracledb from 'oracledb';
 
 export const createAccount = async (username, password, bio) => {
 	return await withOracleDB(async (connection) => {
@@ -96,4 +98,48 @@ export const authorize = async (username, password) => {
 			account.password === password
 		);
 	});
+};
+
+export const getProjectedAccounts = async (selectedColumns) => {
+    return await withOracleDB(async (connection) => {
+        const validColumns = ["ACCOUNTID", "USERNAME", "PASSWORD", "BIO"];
+        const checkedColumns = selectedColumns.map(col => col.toUpperCase()).filter(col => validColumns.includes(col));
+
+        if (checkedColumns.length == 0) throw new Error('invalid columns to project');
+        const queryColumns = checkedColumns.join(", ");
+
+		const result = await connection.execute(
+			`SELECT ${queryColumns}
+			 FROM ACCOUNT`,
+            [],
+			{ outformat: 2 }
+		);
+
+		return { success: true, result: result.rows };
+	}).catch((err) => {
+		return { success: false, error: err.message };
+	});
+}
+
+export const getSelectedAccounts = async (selectionQuery) => {
+    return await withOracleDB(async (connection) => {
+        const validMCols = ["ACCOUNTID"];
+        const validSCols = ["USERNAME", "PASSWORD", "BIO"];
+        const indexObj = { count: 0 };
+        const bindParams = {};
+
+        const queryTree = buildSelectionTree(selectionQuery, validMCols, validSCols);
+        const whereClause = queryTree.toSql(indexObj, bindParams);
+        const result = await connection.execute(
+            `SELECT * 
+            FROM ACCOUNT
+            ${whereClause ? 'WHERE ' + whereClause : ''}`,
+            bindParams,
+            { outFormat : oracledb.OUT_FORMAT_OBJECT }
+        );
+        
+        return { success: true, data: result.rows };
+    }).catch((err) => {
+        return { success: false, error: err.message };
+    });
 };

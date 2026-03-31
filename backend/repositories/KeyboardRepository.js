@@ -1,6 +1,8 @@
 import { withOracleDB } from "../db/index.js";
 import { Keyboard } from "../models/Keyboard.js";
 import { getRandomInt } from "../utils/numberUtil.js";
+import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import oracledb from 'oracledb';
 
 export const createKeyboard = async (
 	name,
@@ -89,4 +91,48 @@ export const deleteKeyboard = async (id) => {
 	}).catch(() => {
 		return false;
 	});
+};
+
+export const getProjectedKeyboards = async (selectedColumns) => {
+    return await withOracleDB(async (connection) => {
+        const validColumns = ["KEYBOARDID", "NAME", "BRAND", "NUMKEYS", "PRICE", "DESCRIPTION"];
+        const checkedColumns = selectedColumns.map(col => col.toUpperCase()).filter(col => validColumns.includes(col));
+
+        if (checkedColumns.length == 0) throw new Error('invalid columns to project');
+        const queryColumns = checkedColumns.join(", ");
+
+		const result = await connection.execute(
+			`SELECT ${queryColumns}
+			 FROM KEYBOARD`,
+			[],
+			{ outformat: 2 } // autoCommit: true
+		);
+
+		return { success: true, result: result.rows };
+	}).catch((err) => {
+		return { success: false, error: err.message };
+	});
+}
+
+export const getSelectedKeyboards = async (selectionQuery) => {
+    return await withOracleDB(async (connection) => {
+        const validMCols = ["KEYBOARDID", "NUMKEYS", "PRICE"];
+        const validSCols = ["NAME", "BRAND", "DESCRIPTION"];
+        const indexObj = { count: 0 };
+        const bindParams = {};
+
+        const queryTree = buildSelectionTree(selectionQuery, validMCols, validSCols);
+        const whereClause = queryTree.toSql(indexObj, bindParams);
+        const result = await connection.execute(
+            `SELECT * 
+            FROM KEYBOARD
+            ${whereClause ? 'WHERE ' + whereClause : ''}`,
+            bindParams,
+            { outFormat : oracledb.OUT_FORMAT_OBJECT }
+        );
+        
+        return { success: true, data: result.rows };
+    }).catch((err) => {
+        return { success: false, error: err.message };
+    });
 };

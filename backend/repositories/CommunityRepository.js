@@ -2,6 +2,8 @@ import { withOracleDB } from "../db/index.js";
 import { Account } from "../models/Account.js";
 import { Community } from "../models/Community.js";
 import { getRandomInt } from "../utils/numberUtil.js";
+import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import oracledb from 'oracledb';
 
 export const createCommunity = async (name, description) => {
 	return await withOracleDB(async (connection) => {
@@ -86,4 +88,49 @@ export const deleteCommunity = async (id) => {
 	}).catch(() => {
 		return false;
 	});
+};
+
+export const getProjectedCommunities = async (selectedColumns) => {
+    return await withOracleDB(async (connection) => {
+        const validColumns = ["COMMUNITYID", "NAME", "DESCRIPTION", "TIMECREATED"];
+        const checkedColumns = selectedColumns.map(col => col.toUpperCase()).filter(col => validColumns.includes(col));
+
+        if (checkedColumns.length == 0) throw new Error('invalid columns to project');
+        const queryColumns = checkedColumns.join(", ");
+
+		const result = await connection.execute(
+			`SELECT ${queryColumns}
+			 FROM COMMUNITY`,
+			[],
+			{ autoCommit: true }
+		);
+
+		return { success: true, result: result.rows };
+	}).catch((err) => {
+		return { success: false, error: err.message };
+	});
+};
+
+// TODO: allow selection on time?
+export const getSelectedCommunities = async (selectionQuery) => {
+    return await withOracleDB(async (connection) => {
+        const validMCols = ["COMMUNITYID"];
+        const validSCols = ["NAME", "DESCRIPTION"];
+        const indexObj = { count: 0 };
+        const bindParams = {};
+
+        const queryTree = buildSelectionTree(selectionQuery, validMCols, validSCols);
+        const whereClause = queryTree.toSql(indexObj, bindParams);
+        const result = await connection.execute(
+            `SELECT * 
+            FROM COMMUNITY
+            ${whereClause ? 'WHERE ' + whereClause : ''}`,
+            bindParams,
+            { outFormat : oracledb.OUT_FORMAT_OBJECT }
+        );
+        
+        return { success: true, data: result.rows };
+    }).catch((err) => {
+        return { success: false, error: err.message };
+    });
 };
