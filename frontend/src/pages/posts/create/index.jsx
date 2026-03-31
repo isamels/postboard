@@ -1,13 +1,19 @@
-import { useEffect, useState } from "react";
 import { Form } from "@/components/Form";
-import { createOriginal } from "@/services/postService";
 import { getCommunities } from "@/services/communityService";
+import { createOriginal } from "@/services/postService";
+import { useEffect, useState } from "react";
 
 export default function Page() {
-  const [input, setInput] = useState({title: "", accountId: 11111111, communityId: "", textBody: "", media: ""});
-  const [communities, setCommunities] = useState([]);
+	const [input, setInput] = useState({
+		title: "",
+		accountId: 11111111,
+		communityId: "",
+		textBody: "",
+		media: "",
+	});
+	const [communities, setCommunities] = useState([]);
 
-  useEffect(() => {
+	useEffect(() => {
 		const initPage = async () => {
 			const communities = await getCommunities();
 
@@ -17,39 +23,44 @@ export default function Page() {
 		initPage();
 	}, []);
 
-  const onSubmit = async (e) => {
-    if (!input.communityId) {
-      return;
-    }
+	const onSubmit = async (e) => {
+		if (!input.communityId) {
+			return;
+		}
 
-    try {
-      await createOriginal(input);
-  
-      setInput({title: "", accountId: 11111111, communityId: "", textBody: "", media: ""});
-    } catch (err) {
-      console.log("something went wrong");
-    }
-  }
+		try {
+			await createOriginal(input);
 
-  const onChange = (e) => {
-    const { name, value } = e.target;
-    setInput((input) => ({
-      ...input,
-      [name]: value
-    }));
-  };
+			setInput({
+				title: "",
+				accountId: 11111111,
+				communityId: "",
+				textBody: "",
+				media: "",
+			});
+		} catch (err) {
+			console.log("something went wrong");
+		}
+	};
 
-  return (
-    <div>
-      <p>Create Posts Here</p>
-      <Form
-        onSubmit={onSubmit}
-        onChange={onChange}
-        input={input}
-        communities={communities}
-        type="create"
-      />
-    </div>
-  );
+	const onChange = (e) => {
+		const { name, value } = e.target;
+		setInput((input) => ({
+			...input,
+			[name]: value,
+		}));
+	};
+
+	return (
+		<div>
+			<p>Create Posts Here</p>
+			<Form
+				onSubmit={onSubmit}
+				onChange={onChange}
+				input={input}
+				communities={communities}
+				type="create"
+			/>
+		</div>
+	);
 }
-

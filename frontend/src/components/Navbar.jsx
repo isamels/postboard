@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const destinations = [
 	"Home",
-  "Posts",
+	"Posts",
 	"Keyboards",
 	"Communities",
 	"Curations",
