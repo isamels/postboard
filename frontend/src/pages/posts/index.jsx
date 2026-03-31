@@ -85,6 +85,9 @@ export default function Page() {
 	return (
 		<div>
 			<h5>Posts</h5>
+      <a className={"btn btn-primary"} href={"/posts/create"}>
+				Create Post
+			</a>
 			<div className={"d-flex flex-wrap gap-1 mb-3"}>{postCards}</div>
 		</div>
 	);
