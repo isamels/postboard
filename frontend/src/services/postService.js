@@ -18,4 +18,85 @@ const getOriginalById = async (id) => {
   return await response.json();
 }
 
-export { getOriginals, getReposts, getOriginalById };
+const getRepostById = async (id) => {
+  const response = await fetch(`${API_BASE_URL}/reposts/${id}`);
+
+  return await response.json();
+}
+
+const createOriginal = async (post) => {
+  const response = await fetch(`${API_BASE_URL}/originals`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(post)
+  });
+
+  return await response.json();
+}
+
+const createRepost = async (post) => {
+  const response = await fetch(`${API_BASE_URL}/reposts`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(post)
+  });
+
+  return await response.json();
+}
+
+const updateOriginal = async (id, post) => {
+  const response = await fetch(`${API_BASE_URL}/originals/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(post)
+  });
+
+  return await response.json();
+}
+
+const updateRepost = async (id, post) => {
+  const response = await fetch(`${API_BASE_URL}/reposts/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(post)
+  });
+
+  return await response.json();
+}
+
+const deleteOriginal = async (id) => {
+  const response = await fetch(`${API_BASE_URL}/originals/${id}`, {
+    method: "DELETE"
+  });
+
+  return await response.json();
+}
+
+const deleteRepost = async (id) => {
+  const response = await fetch(`${API_BASE_URL}/reposts/${id}`, {
+    method: "DELETE"
+  });
+
+  return await response.json();
+}
+
+export {
+  getOriginals,
+  getReposts,
+  getOriginalById,
+  getRepostById,
+  createOriginal,
+  createRepost,
+  updateOriginal,
+  updateRepost,
+  deleteOriginal,
+  deleteRepost
+};
