@@ -187,18 +187,20 @@ export default function Page() {
 					Repost
 				</a>
 			)}
-			<a
-				className={"btn btn-secondary"}
-				onClick={() => {
-					setShowEdit(!showEdit);
-					setShowRepost(false);
-				}}
-			>
-				Edit post
-			</a>
-			<a className={"btn btn-danger"} href={"/posts"} onClick={onDelete}>
-				Delete post
-			</a>
+      {user && user.id == accountId && <>
+        <a
+          className={"btn btn-secondary"}
+          onClick={() => {
+            setShowEdit(!showEdit);
+            setShowRepost(false);
+          }}
+        >
+          Edit post
+        </a>
+        <a className={"btn btn-danger"} href={"/posts"} onClick={onDelete}>
+          Delete post
+        </a>
+      </>}
 			{showEdit && (
 				<Form
 					onSubmit={onSubmit}
