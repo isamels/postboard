@@ -70,16 +70,18 @@ export const updateMarketplaceItem = async (
 	itemId,
 	title,
 	description,
-	price
+	price,
+	keyboardId
 ) => {
 	return await withOracleDB(async (connection) => {
 		const result = await connection.execute(
 			`UPDATE MARKETPLACEITEM
              SET TITLE=:title,
                  DESCRIPTION=:description,
-                 PRICE=:price
+                 PRICE=:price,
+                 KEYBOARDID=:keyboardId
              WHERE ITEMID = :itemId`,
-			{ itemId, title, description, price },
+			{ itemId, title, description, price, keyboardId },
 			{ autoCommit: true }
 		);
 

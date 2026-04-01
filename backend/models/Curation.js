@@ -7,7 +7,7 @@ export class Curation {
 		LASTUPDATED,
 		ACCOUNTID,
 	}) {
-		this.curationid = CURATIONID;
+		this.curationId = CURATIONID;
 		this.title = TITLE;
 		this.description = DESCRIPTION;
 		this.timeCreated = TIMECREATED;

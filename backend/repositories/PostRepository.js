@@ -1,5 +1,5 @@
 import { Post } from "../models";
-import { withOracleDB } from "../services/appService";
+import { withOracleDB } from "../db/index.js";
 import { buildSelectionTree } from "../services/SelectionSerivce.js"
 import oracledb from 'oracledb';
 
