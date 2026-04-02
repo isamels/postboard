@@ -34,6 +34,9 @@ export default function Page() {
       <a className={"btn btn-primary"} href={"/communities/create"}>
 				Create Community
 			</a>
+      <a className={"btn btn-outline-light"} href={"/communities/leaderboard"}>
+				Discover Top Contributors
+			</a>
 			<div className={"d-flex flex-wrap gap-1 mb-3"}>{communityCards}</div>
 		</div>
 	);

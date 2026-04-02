@@ -86,6 +86,12 @@ const getCommunitiesByAccount = async (accountId) => {
   return await response.json();
 }
 
+const getTopContributors = async () => {
+  const response = await fetch(`${API_BASE_URL}/communities/leaderboard`);
+
+	return await response.json();
+} 
+
 export {
   getCommunities,
   getCommunityById,
@@ -96,5 +102,6 @@ export {
   leaveCommunity,
   checkJoined,
   getParticipants,
-  getCommunitiesByAccount
+  getCommunitiesByAccount,
+  getTopContributors
 };
