@@ -5,7 +5,7 @@ export const Card = ({ link, title, text, imgUrl }) => {
 			className={"card text-decoration-none"}
 			style={{ width: "18rem" }}
 		>
-			<img src={imgUrl} className="card-img-top" alt="Picture of a keyboard" />
+			<img src={imgUrl} className="card-img-top"/>
 			<div className="card-body">
 				<h5 className="card-title">{title}</h5>
 				<p className="card-text">{text}</p>

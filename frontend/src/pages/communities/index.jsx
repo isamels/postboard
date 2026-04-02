@@ -24,9 +24,6 @@ export default function Page() {
 				link={`/communities/${communityId}`}
 				title={name}
 				text={description}
-				imgUrl={
-					"https://i.abcnewsfe.com/a/57c27aee-98be-4c56-a1e3-7a48021e3cf6/mechanical-keyboard-05-abc-jt-230217_1676675048593_hpEmbed_16x9.jpg?w=1500"
-				}
 			/>
 		);
 	});
