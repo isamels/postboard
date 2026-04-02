@@ -100,6 +100,12 @@ const selectReposts = async (query) => {
 	return await response.json();
 }
 
+const getTopPosters = async () => {
+  const response = await fetch(`${API_BASE_URL}/originals/leaderboard`);
+
+	return await response.json();
+} 
+
 export {
 	createOriginal,
 	createRepost,
@@ -112,5 +118,6 @@ export {
 	updateOriginal,
 	updateRepost,
   selectOriginals,
-  selectReposts
+  selectReposts,
+  getTopPosters
 };

@@ -29,6 +29,9 @@ export default function Page() {
 			<a className={"btn btn-primary"} href={"/posts/create"}>
 				Create Post
 			</a>
+      <a className={"btn btn-outline-light"} href={"/posts/leaderboard"}>
+				Leaderboard
+			</a>
 			<PostSection originals={originals} reposts={reposts}/>
 		</div>
 	);
