@@ -1,7 +1,51 @@
+import { KeyboardForm } from "@/components/KeyboardForm";
+import { createKeyboard } from "@/services/keyboardService";
+import { useState } from "react";
+
 export default function Page() {
+    const [input, setInput] = useState({
+        name: "",
+        brand: "",
+        numKeys: 0,
+        price: 0,
+        decsription: "",
+    });
+
+    const onSubmit = async (e) => {
+        try {
+            await createKeyboard({
+                ...input,
+            });
+
+            setInput({
+                name: "",
+                brand: "",
+                numKeys: 0,
+                price: 0,
+                decsription: "",
+            });
+        } catch (err) {
+            console.log("something went wrong");
+        }
+    };
+
+    const onChange = (e) => {
+        const { name, value } = e.target;
+        setInput((input) => ({
+            ...input, 
+            [name]: value,
+        }));
+    };
+
     return (
         <div>
             <p>Create Keyboards Here</p>
+            <KeyboardForm
+                onSubmit = {onSubmit}
+                onChange = {onChange}
+                input = {input}
+                type = "create"
+            />
         </div>
     );
 }
