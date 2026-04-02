@@ -1,7 +1,7 @@
 import { withOracleDB } from "../db/index.js";
 import { Account } from "../models/Account.js";
 import { getRandomInt } from "../utils/numberUtil.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
 export const createAccount = async (username, password) => {
@@ -115,9 +115,23 @@ export const getProjectedAccounts = async (selectedColumns) => {
 			{ outformat: 2 }
 		);
 
-		return { success: true, result: result.rows };
-	}).catch((err) => {
-		return { success: false, error: err.message };
+    const columnMap = {
+      ACCOUNTID: "accountId",
+      USERNAME: "username",
+      PASSWORD: "password",
+      BIO: "bio"
+    };
+    
+		return result.rows.map((row) => {
+      const obj = {};
+
+      for (const col of checkedColumns) {
+        const key = columnMap[col];
+        obj[key] = row[col];
+      }
+
+      return obj;
+    });
 	});
 }
 
@@ -138,8 +152,6 @@ export const getSelectedAccounts = async (selectionQuery) => {
             { outFormat : oracledb.OUT_FORMAT_OBJECT }
         );
         
-        return { success: true, data: result.rows };
-    }).catch((err) => {
-        return { success: false, error: err.message };
+        return result.rows.map((row) => new Account(row));
     });
 };

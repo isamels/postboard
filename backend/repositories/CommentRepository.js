@@ -1,7 +1,7 @@
 import { withOracleDB } from "../db/index.js";
 import { Comment } from "../models/Comment.js";
 import { getRandomInt } from "../utils/numberUtil.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
 export const createComment = async (textBody, accountId, postId) => {
@@ -95,9 +95,22 @@ export const getProjectedComments = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-		return { success: true, result: result.rows };
-	}).catch((err) => {
-		return { success: false, error: err.message };
+    const columnMap = {
+      COMMENTID: "commentId",
+      TEXTBODY: "textBody",
+      TIMECOMMENTED: "timeCommented"
+    };
+    
+		return result.rows.map((row) => {
+      const obj = {};
+
+      for (const col of checkedColumns) {
+        const key = columnMap[col];
+        obj[key] = row[col];
+      }
+
+      return obj;
+    });
 	});
 }
 
@@ -119,8 +132,6 @@ export const getSelectedComments = async (selectionQuery) => {
             { outFormat : oracledb.OUT_FORMAT_OBJECT }
         );
         
-        return { success: true, data: result.rows };
-    }).catch((err) => {
-        return { success: false, error: err.message };
+        return result.rows.map((row) => new Comment(row));
     });
 };

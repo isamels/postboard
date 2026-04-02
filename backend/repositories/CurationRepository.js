@@ -2,7 +2,7 @@ import { withOracleDB } from "../db/index.js";
 import { Curation } from "../models/Curation.js";
 import { Keyboard } from "../models/Keyboard.js";
 import { getRandomInt } from "../utils/numberUtil.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
 export const createCuration = async (title, description, accountId) => {
@@ -118,9 +118,25 @@ export const getProjectedCurations = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-		return { success: true, result: result.rows };
-	}).catch((err) => {
-		return { success: false, error: err.message };
+    const columnMap = {
+      CURATIONID: "curationId",
+      TITLE: "title",
+      DESCRIPTION: "description",
+      TIMECREATED: "timeCreated",
+      LASTUPDATED: "lastUpdated",
+      ACCOUNTID: "accountId"
+    };
+    
+		return result.rows.map((row) => {
+      const obj = {};
+
+      for (const col of checkedColumns) {
+        const key = columnMap[col];
+        obj[key] = row[col];
+      }
+
+      return obj;
+    });
 	});
 };
 
@@ -142,8 +158,6 @@ export const getSelectedCurations = async (selectionQuery) => {
             { outFormat : oracledb.OUT_FORMAT_OBJECT }
         );
         
-        return { success: true, data: result.rows };
-    }).catch((err) => {
-        return { success: false, error: err.message };
+        return result.rows.map((row) => new Curation(row));
     });
 };

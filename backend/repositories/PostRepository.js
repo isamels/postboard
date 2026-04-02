@@ -1,7 +1,7 @@
 import { Post } from "../models";
 import { withOracleDB } from "../db/index.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
-
+import { buildSelectionTree } from "../services/SelectionService.js"
+import oracledb from 'oracledb';
 
 export const getPosts = async (postId = null) => {
 	return withOracleDB(async (connection) => {
@@ -11,7 +11,7 @@ export const getPosts = async (postId = null) => {
 			result = await connection.execute(``);
 		}
 
-		return results.rows.map((row) => new Post(row));
+		return result.rows.map((row) => new Post(row));
 	});
 };
 
@@ -30,9 +30,25 @@ export const getProjectedPosts = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-		return { success: true, result: result.rows };
-	}).catch((err) => {
-		return { success: false, error: err.message };
+    const columnMap = {
+      POSTID: "postId",
+      TIMEPOSTED: "timePosted",
+      VIEWS: "views",
+      TITLE: "title",
+      ACCOUNTID: "accountId",
+      COMMUNITYID: "communityId"
+    };
+    
+		return result.rows.map((row) => {
+      const obj = {};
+
+      for (const col of checkedColumns) {
+        const key = columnMap[col];
+        obj[key] = row[col];
+      }
+
+      return obj;
+    });
 	});
 };
 
@@ -54,8 +70,6 @@ export const getSelectedPosts = async (selectionQuery) => {
             { outFormat : oracledb.OUT_FORMAT_OBJECT }
         );
         
-        return { success: true, data: result.rows };
-    }).catch((err) => {
-        return { success: false, error: err.message };
+        return result.rows.map((row) => new Post(row));
     });
 };

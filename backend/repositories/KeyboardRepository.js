@@ -1,7 +1,7 @@
 import { withOracleDB } from "../db/index.js";
 import { Keyboard } from "../models/Keyboard.js";
 import { getRandomInt } from "../utils/numberUtil.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
 export const createKeyboard = async (
@@ -108,9 +108,25 @@ export const getProjectedKeyboards = async (selectedColumns) => {
 			{ outformat: 2 } // autoCommit: true
 		);
 
-		return { success: true, result: result.rows };
-	}).catch((err) => {
-		return { success: false, error: err.message };
+    const columnMap = {
+      KEYBOARDID: "keyboardId",
+      NAME: "name",
+      BRAND: "brand",
+      NUMKEYS: "numKeys",
+      PRICE: "price",
+      DESCRIPTION: "description"
+    };
+    
+		return result.rows.map((row) => {
+      const obj = {};
+
+      for (const col of checkedColumns) {
+        const key = columnMap[col];
+        obj[key] = row[col];
+      }
+
+      return obj;
+    });
 	});
 }
 
@@ -131,8 +147,6 @@ export const getSelectedKeyboards = async (selectionQuery) => {
             { outFormat : oracledb.OUT_FORMAT_OBJECT }
         );
         
-        return { success: true, data: result.rows };
-    }).catch((err) => {
-        return { success: false, error: err.message };
+        return result.rows.map((row) => new Keyboard(row));
     });
 };

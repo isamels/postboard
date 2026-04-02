@@ -12,7 +12,7 @@ import { router as originalController } from "../controllers/OriginalController.
 import { router as privateMessageController } from "../controllers/PrivateMessageController.js";
 import { router as repostController } from "../controllers/RepostController.js";
 import { router as usersServiceController } from "../controllers/UsersServicesController.js";
-import { router as keyboardsServiceController } from "../controllers/KeyboardsServiesController.js";
+import { router as keyboardServiceController } from "../controllers/KeyboardServiceController.js";
 
 // Load environment variables from .env file
 // Ensure your .env file has the required database credentials.
@@ -47,7 +47,7 @@ app.use("/curations", curationController);
 app.use("/curation-items", curationItemController);
 app.use("/marketplace-items", marketplaceItemController);
 app.use("/private-messages", privateMessageController);
-app.use("/keyboards-stat", keyboardsServiceController);
+app.use("/keyboards-stat", keyboardServiceController);
 app.use("/users-stat", usersServiceController);
 
 // ----------------------------------------------------------
