@@ -150,8 +150,17 @@ export default function Page() {
             </>
             }
 
-          <h3>Community Posts</h3>
-          <PostSection communityId={id}/>
+            <h3>Community Posts</h3>
+            <PostSection communityId={id}/>
+
+            <h3>Community Members</h3>
+            <ul>
+              {members.map((account) => (
+                <li>{account.username}</li>
+              ))}
+            </ul>
+          </>
+          }
       </div>
   );
 }
