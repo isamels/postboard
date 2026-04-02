@@ -108,25 +108,25 @@ export const getProjectedKeyboards = async (selectedColumns) => {
 			{ outformat: 2 } // autoCommit: true
 		);
 
-    const columnMap = {
-      KEYBOARDID: "keyboardId",
-      NAME: "name",
-      BRAND: "brand",
-      NUMKEYS: "numKeys",
-      PRICE: "price",
-      DESCRIPTION: "description"
-    };
-    
-		return result.rows.map((row) => {
-      const obj = {};
+        const columnMap = {
+            KEYBOARDID: "keyboardId",
+            NAME: "name",
+            BRAND: "brand",
+            NUMKEYS: "numKeys",
+            PRICE: "price",
+            DESCRIPTION: "description"
+        };
 
-      for (const col of checkedColumns) {
-        const key = columnMap[col];
-        obj[key] = row[col];
-      }
+        return result.rows.map((row) => {
+            const obj = {};
 
-      return obj;
-    });
+            for (const col of checkedColumns) {
+                const key = columnMap[col];
+                obj[key] = row[col];
+            }
+
+            return obj;
+        });
 	});
 }
 

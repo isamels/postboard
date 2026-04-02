@@ -95,22 +95,22 @@ export const getProjectedComments = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-    const columnMap = {
-      COMMENTID: "commentId",
-      TEXTBODY: "textBody",
-      TIMECOMMENTED: "timeCommented"
-    };
-    
-		return result.rows.map((row) => {
-      const obj = {};
+        const columnMap = {
+            COMMENTID: "commentId",
+            TEXTBODY: "textBody",
+            TIMECOMMENTED: "timeCommented"
+        };
 
-      for (const col of checkedColumns) {
-        const key = columnMap[col];
-        obj[key] = row[col];
-      }
+        return result.rows.map((row) => {
+            const obj = {};
 
-      return obj;
-    });
+            for (const col of checkedColumns) {
+                const key = columnMap[col];
+                obj[key] = row[col];
+            }
+
+            return obj;
+        });
 	});
 }
 
