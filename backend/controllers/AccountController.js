@@ -14,7 +14,6 @@ import jwt from "jsonwebtoken";
 
 dotenv.config();
 
-
 export const router = express.Router();
 
 router.post("/", async (req, res) => {
@@ -114,3 +113,5 @@ router.post("/authorize", async (req, res) => {
 		res.status(500).json({ success: false });
 	}
 });
+
+export { router as accountRouter }
