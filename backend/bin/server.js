@@ -13,6 +13,7 @@ import { router as privateMessageController } from "../controllers/PrivateMessag
 import { router as repostController } from "../controllers/RepostController.js";
 import { router as usersServiceController } from "../controllers/UsersServicesController.js";
 import { router as keyboardServiceController } from "../controllers/KeyboardServiceController.js";
+import { router as participationController } from "../controllers/ParticipationController.js";
 
 // Load environment variables from .env file
 // Ensure your .env file has the required database credentials.
@@ -40,6 +41,7 @@ app.use("/", appController);
 app.use("/accounts", accountRouter);
 app.use("/keyboards", keyboardController);
 app.use("/communities", communityController);
+app.use("/participants", participationController);
 app.use("/originals", originalController);
 app.use("/reposts", repostController);
 app.use("/comments", commentController);
