@@ -58,13 +58,13 @@ export const getCommunities = async () => {
 	});
 };
 
-export const updateCommunity = async (id, description) => {
+export const updateCommunity = async (id, name, description) => {
 	return await withOracleDB(async (connection) => {
 		const result = await connection.execute(
 			`UPDATE COMMUNITY
-             SET DESCRIPTION=:description
+             SET NAME=:name, DESCRIPTION=:description
              WHERE COMMUNITYID = :id`,
-			{ id, description },
+			{ id, name, description },
 			{ autoCommit: true }
 		);
 

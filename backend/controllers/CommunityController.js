@@ -82,9 +82,9 @@ router.get("/", async (req, res) => {
 
 router.put("/:id", async (req, res) => {
 	const { id } = req.params;
-	const { description } = req.body;
+	const { name, description } = req.body;
 
-	const updateResult = await updateCommunity(id, description);
+	const updateResult = await updateCommunity(id, name, description);
 
 	if (updateResult) {
 		res.json({ success: true });
