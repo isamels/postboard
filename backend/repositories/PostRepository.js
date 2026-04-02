@@ -1,6 +1,6 @@
 import { Post } from "../models";
 import { withOracleDB } from "../db/index.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
 export const getPosts = async (postId = null) => {

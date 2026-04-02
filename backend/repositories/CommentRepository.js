@@ -1,7 +1,7 @@
 import { withOracleDB } from "../db/index.js";
 import { Comment } from "../models/Comment.js";
 import { getRandomInt } from "../utils/numberUtil.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
 export const createComment = async (textBody, accountId, postId) => {

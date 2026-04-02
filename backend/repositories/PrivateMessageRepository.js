@@ -1,7 +1,7 @@
 import { withOracleDB } from "../db/index.js";
 import { PrivateMessage } from "../models/PrivateMessage.js";
 import { getRandomInt } from "../utils/numberUtil.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
 // TODO: i think isRead makes it unnecessarily complicated...

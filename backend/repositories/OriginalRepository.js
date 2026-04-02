@@ -1,7 +1,7 @@
 import { withOracleDB } from "../db/index.js";
 import { Original } from "../models/Original.js";
 import { getRandomInt } from "../utils/numberUtil.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
 // TODO: need to encode media if present

@@ -2,7 +2,7 @@ import { withOracleDB } from "../db/index.js";
 import { Repost } from "../models/Repost.js";
 import { getRandomInt } from "../utils/numberUtil.js";
 import { deleteOriginal } from "./OriginalRepository.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
 // TODO: increment view count when GET

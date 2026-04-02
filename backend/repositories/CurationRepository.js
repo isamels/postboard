@@ -2,7 +2,7 @@ import { withOracleDB } from "../db/index.js";
 import { Curation } from "../models/Curation.js";
 import { Keyboard } from "../models/Keyboard.js";
 import { getRandomInt } from "../utils/numberUtil.js";
-import { buildSelectionTree } from "../services/SelectionSerivce.js"
+import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
 export const createCuration = async (title, description, accountId) => {
