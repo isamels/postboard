@@ -73,7 +73,7 @@ router.post("/authorize", async (req, res) => {
 	const account = await authorize(username, password);
 
 	if (account) {
-const token = jwt.sign({ id: account.accountId }, process.env.JWT_SECRET, { expiresIn: "1h" });
+        const token = jwt.sign({ id: account.accountId }, process.env.JWT_SECRET, { expiresIn: "1h" });
 		res.json({ success: true, token });
 	} else {
 		res.status(500).json({ success: false });
