@@ -29,7 +29,7 @@ export default function Page() {
       initPage();
   }, [id, user]);
 
-  if (!account || !community) {
+  if (!user || !account || !community) {
     return;
   }
 

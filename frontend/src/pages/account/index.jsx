@@ -20,7 +20,7 @@ export default function Page() {
         initPage();
     }, [user]);
 
-    if (!account) {
+    if (!user || !account) {
       return;
     }
 
