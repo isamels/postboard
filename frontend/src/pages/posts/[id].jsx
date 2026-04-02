@@ -1,7 +1,7 @@
 import { Form } from "@/components/Form";
 import { Post } from "@/components/Post";
 import { getAccountById } from "@/services/accountService";
-import { getCommunities, getCommunityById } from "@/services/communityService";
+import { getCommunityById, getCommunitiesByAccount } from "@/services/communityService";
 import {
 	createRepost,
 	deleteOriginal,
@@ -34,7 +34,7 @@ export default function Page() {
 		}
 
 		const initPage = async () => {
-			const communities = await getCommunities();
+			const communities = await getCommunitiesByAccount(user.id);
 
 			setCommunities(communities);
 
@@ -154,9 +154,9 @@ export default function Page() {
 	const onDelete = async (e) => {
 		try {
 			if (!isRepost) {
-				await deleteOriginal(id, input);
+				await deleteOriginal(id);
 			} else {
-				await deleteRepost(id, input);
+				await deleteRepost(id);
 			}
 		} catch (err) {
 			console.log("something went wrong");

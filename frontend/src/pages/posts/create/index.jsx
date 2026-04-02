@@ -1,5 +1,5 @@
-import { Form } from "@/components/Form";
-import { getCommunities } from "@/services/communityService";
+import { PostForm } from "@/components/PostForm";
+import { getCommunitiesByAccount } from "@/services/communityService";
 import { createOriginal } from "@/services/postService";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/pages/AuthProvider";
@@ -14,7 +14,7 @@ export default function Page() {
 		textBody: "",
 		media: "",
 	});
-	const [communities, setCommunities] = useState([]);
+	const [communities, setCommunities] = useState();
 
 	useEffect(() => {
         if (!user) {
@@ -22,7 +22,7 @@ export default function Page() {
         }
 
 		const initPage = async () => {
-			const communities = await getCommunities();
+			const communities = await getCommunitiesByAccount(user.id);
 
 			setCommunities(communities);
 		};
@@ -60,13 +60,15 @@ export default function Page() {
 	return (
 		<div>
 			<p>Create Posts Here</p>
-			<Form
-				onSubmit={onSubmit}
-				onChange={onChange}
-				input={input}
-				communities={communities}
-				type="create"
-			/>
+      {communities &&
+        <Form
+          onSubmit={onSubmit}
+          onChange={onChange}
+          input={input}
+          communities={communities}
+          type="create"
+        />
+      }
 		</div>
 	);
 }
