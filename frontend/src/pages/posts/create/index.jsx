@@ -2,18 +2,25 @@ import { Form } from "@/components/Form";
 import { getCommunities } from "@/services/communityService";
 import { createOriginal } from "@/services/postService";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/pages/AuthProvider";
 
 export default function Page() {
+    const { user, setUser } = useAuth();
+
 	const [input, setInput] = useState({
 		title: "",
-		accountId: 11111111,
-		communityId: "",
+		accountId: 0,
+		communityId: null,
 		textBody: "",
 		media: "",
 	});
 	const [communities, setCommunities] = useState([]);
 
 	useEffect(() => {
+        if (!user) {
+            return;
+        }
+
 		const initPage = async () => {
 			const communities = await getCommunities();
 
@@ -21,20 +28,19 @@ export default function Page() {
 		};
 
 		initPage();
-	}, []);
+	}, [user]);
 
 	const onSubmit = async (e) => {
-		if (!input.communityId) {
-			return;
-		}
-
 		try {
-			await createOriginal(input);
+			await createOriginal({
+                ...input,
+                accountId: user.id
+            });
 
 			setInput({
 				title: "",
-				accountId: 11111111,
-				communityId: "",
+				accountId: 0,
+				communityId: null,
 				textBody: "",
 				media: "",
 			});

@@ -7,16 +7,21 @@ import {
 	getAccounts,
 	updateAccount,
 } from "../repositories/AccountRepository.js";
+import dotenv from "dotenv";
+import jwt from "jsonwebtoken";
+
+dotenv.config();
 
 export const router = express.Router();
 
 router.post("/", async (req, res) => {
 	const { username, password, bio } = req.body;
 
-	const insertResult = await createAccount(username, password, bio);
+	const newAccount = await createAccount(username, password, bio);
 
-	if (insertResult) {
-		res.json({ success: true });
+	if (newAccount) {
+        const token = jwt.sign({ id: newAccount.accountId }, process.env.JWT_SECRET, { expiresIn: "1h" });
+		res.json({ success: true, token });
 	} else {
 		res.status(500).json({ success: false });
 	}
@@ -26,9 +31,9 @@ router.post("/", async (req, res) => {
 router.get("/:id", async (req, res) => {
 	const { id } = req.params;
 
-	const community = await getAccountById(id);
+	const account = await getAccountById(id);
 
-	return res.json(community);
+	return res.json(account);
 });
 
 router.get("/", async (req, res) => {
@@ -65,10 +70,11 @@ router.delete("/:id", async (req, res) => {
 router.post("/authorize", async (req, res) => {
 	const { username, password } = req.body;
 
-	const authResult = await authorize(username, password);
+	const account = await authorize(username, password);
 
-	if (authResult) {
-		res.json({ success: true });
+	if (account) {
+        const token = jwt.sign({ id: account.accountId }, process.env.JWT_SECRET, { expiresIn: "1h" });
+		res.json({ success: true, token });
 	} else {
 		res.status(500).json({ success: false });
 	}
