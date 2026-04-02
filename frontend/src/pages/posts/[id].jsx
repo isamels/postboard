@@ -189,7 +189,7 @@ export default function Page() {
 			)}
             {user && user.id == accountId && <>
                 <a
-                    className={"btn btn-secondary"}
+                    className={"btn btn-secondary me-2"}
                     onClick={() => {
                         setShowEdit(!showEdit);
                         setShowRepost(false);
