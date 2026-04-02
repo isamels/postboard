@@ -61,7 +61,7 @@ export default function Page() {
 		<div>
 			<p>Create Posts Here</p>
       {communities &&
-        <Form
+        <PostForm
           onSubmit={onSubmit}
           onChange={onChange}
           input={input}
