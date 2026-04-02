@@ -1,12 +1,21 @@
 import express from "express";
 import {
-    getProjectedParticipations,
+  checkJoined,
+  getProjectedParticipations,
 	getSelectedParticipations,
 	joinCommunity,
 	leaveCommunity,
 } from "../repositories/ParticipationRepository.js";
 
 export const router = express.Router();
+
+router.get("/", async (req, res) => {
+  const { accountId, communityId } = JSON.parse(req.query.memberQuery);
+
+	const result = await checkJoined(accountId, communityId);
+
+	return res.json(result);
+});
 
 router.post("/", async (req, res) => {
 	const { accountId, communityId } = req.body;

@@ -2,6 +2,22 @@ import { withOracleDB } from "../db/index.js";
 import { buildSelectionTree } from "../services/SelectionService.js"
 import oracledb from 'oracledb';
 
+export const checkJoined = async (accountId, communityId) => {
+  return await withOracleDB(async (connection) => {
+    const result = await connection.execute(
+			`SELECT * FROM PARTICIPATESIN
+       WHERE ACCOUNTID = :accountId
+         AND COMMUNITYID = :communityId`,
+			{ accountId, communityId },
+			{ autoCommit: true }
+    );
+    
+		return result.rows.length > 0;
+	}).catch(() => {
+		return false;
+	});
+}
+
 export const joinCommunity = async (accountId, communityId) => {
 	return await withOracleDB(async (connection) => {
 		const result = await connection.execute(
