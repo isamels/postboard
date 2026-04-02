@@ -119,7 +119,8 @@ export const getProjectedReposts = async (selectedColumns) => {
 
 		const result = await connection.execute(
 			`SELECT ${queryColumns}
-			 FROM REPOST`,
+      FROM POST P
+      JOIN REPOST r ON p.POSTID = r.POSTID`, 
 			[],
 			{ autoCommit: true }
 		);
@@ -159,7 +160,8 @@ export const getSelectedReposts = async (selectionQuery) => {
         const whereClause = queryTree.toSql(indexObj, bindParams);
         const result = await connection.execute(
             `SELECT * 
-            FROM REPOST
+            FROM POST P
+            JOIN REPOST r ON p.POSTID = r.POSTID
             ${whereClause ? 'WHERE ' + whereClause : ''}`,
             bindParams,
             { outFormat : oracledb.OUT_FORMAT_OBJECT }
