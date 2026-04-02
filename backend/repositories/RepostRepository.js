@@ -2,6 +2,8 @@ import { withOracleDB } from "../db/index.js";
 import { Repost } from "../models/Repost.js";
 import { getRandomInt } from "../utils/numberUtil.js";
 import { deleteOriginal } from "./OriginalRepository.js";
+import { buildSelectionTree } from "../services/SelectionService.js"
+import oracledb from 'oracledb';
 
 // TODO: increment view count when GET
 
@@ -105,4 +107,64 @@ export const updateRepost = async (id, title) => {
 
 export const deleteRepost = async (id) => {
 	return await deleteOriginal(id);
+};
+
+export const getProjectedReposts = async (selectedColumns) => {
+    return await withOracleDB(async (connection) => {
+        const validColumns = ["POSTID", "TIMEPOSTED", "VIEWS", "TITLE", "ACCOUNTID", "COMMUNITYID", "ORIGINALPOSTID"];
+        const checkedColumns = selectedColumns.map(col => col.toUpperCase()).filter(col => validColumns.includes(col));
+
+        if (checkedColumns.length == 0) throw new Error('invalid columns to project');
+        const queryColumns = checkedColumns.join(", ");
+
+		const result = await connection.execute(
+			`SELECT ${queryColumns}
+			 FROM REPOST`,
+			[],
+			{ autoCommit: true }
+		);
+
+        const columnMap = {
+            POSTID: "postId",
+            TIMEPOSTED: "timePosted",
+            VIEWS: "views",
+            TITLE: "title",
+            ACCOUNTID: "accountId",
+            COMMUNITYID: "communityId",
+            ORIGINALPOSTID: "originalPostId"
+        };
+
+        return result.rows.map((row) => {
+            const obj = {};
+
+            for (const col of checkedColumns) {
+                const key = columnMap[col];
+                obj[key] = row[col];
+            }
+
+            return obj;
+        });
+	});
+};
+
+// TODO: allow selection on time?
+export const getSelectedReposts = async (selectionQuery) => {
+    return await withOracleDB(async (connection) => {
+        const validMCols = ["POSTID", "VIEWS", "ACCOUNTID", "COMMUNITYID", "ORIGINALPOSTID"];
+        const validSCols = ["TITLE"];
+        const indexObj = { count: 0 };
+        const bindParams = {};
+
+        const queryTree = buildSelectionTree(selectionQuery, validMCols, validSCols);
+        const whereClause = queryTree.toSql(indexObj, bindParams);
+        const result = await connection.execute(
+            `SELECT * 
+            FROM REPOST
+            ${whereClause ? 'WHERE ' + whereClause : ''}`,
+            bindParams,
+            { outFormat : oracledb.OUT_FORMAT_OBJECT }
+        );
+        
+        return result.rows.map((row) => new Repost(row));
+    });
 };

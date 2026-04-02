@@ -1,6 +1,8 @@
 import { withOracleDB } from "../db/index.js";
 import { Original } from "../models/Original.js";
 import { getRandomInt } from "../utils/numberUtil.js";
+import { buildSelectionTree } from "../services/SelectionService.js"
+import oracledb from 'oracledb';
 
 // TODO: need to encode media if present
 // TODO: handle toJSON stringify; weird circular dependencies when media !== null
@@ -136,4 +138,65 @@ export const deleteOriginal = async (id) => {
 	}).catch(() => {
 		return false;
 	});
+};
+
+export const getProjectedOriginals = async (selectedColumns) => {
+    return await withOracleDB(async (connection) => {
+        const validColumns = ["POSTID", "TIMEPOSTED", "VIEWS", "TITLE", "ACCOUNTID", "COMMUNITYID", "TEXTBODY", "MEDIA"];
+        const checkedColumns = selectedColumns.map(col => col.toUpperCase()).filter(col => validColumns.includes(col));
+
+        if (checkedColumns.length == 0) throw new Error('invalid columns to project');
+        const queryColumns = checkedColumns.join(", ");
+
+		const result = await connection.execute(
+			`SELECT ${queryColumns}
+			 FROM ORIGINAL`,
+			[],
+			{ autoCommit: true }
+		);
+
+        const columnMap = {
+            POSTID: "postId",
+            TIMEPOSTED: "timePosted",
+            VIEWS: "views",
+            TITLE: "title",
+            ACCOUNTID: "accountId",
+            COMMUNITYID: "communityId",
+            TEXTBODY: "textBody",
+            MEDIA: "media"
+        };
+    
+        return result.rows.map((row) => {
+            const obj = {};
+
+            for (const col of checkedColumns) {
+                const key = columnMap[col];
+                obj[key] = row[col];
+            }
+
+            return obj;
+        });
+    });
+};
+
+// TODO: allow selection on time? on media?
+export const getSelectedOriginals = async (selectionQuery) => {
+    return await withOracleDB(async (connection) => {
+        const validMCols = ["POSTID", "VIEWS", "ACCOUNTID", "COMMUNITYID"];
+        const validSCols = ["TITLE", "TEXTBODY"];
+        const indexObj = { count: 0 };
+        const bindParams = {};
+
+        const queryTree = buildSelectionTree(selectionQuery, validMCols, validSCols);
+        const whereClause = queryTree.toSql(indexObj, bindParams);
+        const result = await connection.execute(
+            `SELECT * 
+            FROM KEYBOARD
+            ${whereClause ? 'WHERE ' + whereClause : ''}`,
+            bindParams,
+            { outFormat : oracledb.OUT_FORMAT_OBJECT }
+        );
+        
+        return result.rows.map((row) => new Original(row));
+    });
 };
