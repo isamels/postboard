@@ -1,6 +1,6 @@
 import cors from "cors";
 import express from "express";
-import { accountRouter } from "../controllers/AccountController.js";
+import { router as accountRouter } from "../controllers/AccountController.js";
 import { router as appController } from "../controllers/appController.js";
 import { router as commentController } from "../controllers/CommentController.js";
 import { router as communityController } from "../controllers/CommunityController.js";
