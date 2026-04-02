@@ -202,3 +202,21 @@ export const getSelectedOriginals = async (selectionQuery) => {
         return result.rows.map((row) => new Original(row));
     });
 };
+
+export const getTopPosters = async () => {
+  return withOracleDB(async (connection) => {
+		const result = await connection.execute(
+			`SELECT a.USERNAME, COUNT(*) AS POSTCOUNT
+        FROM ORIGINAL o
+        JOIN POST p ON o.POSTID = p.POSTID
+        JOIN ACCOUNT a ON p.ACCOUNTID = a.ACCOUNTID
+        GROUP BY a.USERNAME
+        HAVING COUNT(*) > 1
+        ORDER BY POSTCOUNT DESC`
+		);
+
+    return result.rows;
+	}).catch(() => {
+		return [];
+	});
+};

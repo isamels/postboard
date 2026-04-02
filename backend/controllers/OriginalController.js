@@ -7,6 +7,7 @@ import {
 	getProjectedOriginals,
 	getSelectedOriginals,
 	updateOriginal,
+  getTopPosters
 } from "../repositories/OriginalRepository.js";
 
 export const router = express.Router();
@@ -59,6 +60,12 @@ router.get("/selection", async (req, res) => {
     } catch (err) {
         return res.status(500).json({ error: err.message });
     }
+});
+
+router.get("/leaderboard", async (req, res) => {
+	const result = await getTopPosters();
+
+	return res.json(result);
 });
 
 router.get("/:id", async (req, res) => {
