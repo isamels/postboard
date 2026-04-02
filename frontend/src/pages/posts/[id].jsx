@@ -13,11 +13,14 @@ import {
 } from "@/services/postService";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/pages/AuthProvider";
 
 export default function Page() {
 	const router = useRouter();
 	const { id, repost } = router.query;
 	const isRepost = repost === "true";
+
+    const { user } = useAuth();
 
 	const [post, setPost] = useState({});
 	const [input, setInput] = useState({});
@@ -26,7 +29,7 @@ export default function Page() {
 	const [showRepost, setShowRepost] = useState(false);
 
 	useEffect(() => {
-		if (!id) {
+		if (!id || !user) {
 			return;
 		}
 
@@ -46,7 +49,6 @@ export default function Page() {
 					communityId: post.communityId,
 				});
 			} else {
-				console.log("is a repost, getting repost...");
 				const repost = await getRepostById(id);
 				post = repost[0];
 
@@ -91,13 +93,14 @@ export default function Page() {
 		};
 
 		initPage();
-	}, [id]);
+	}, [id, user]);
 
 	const {
 		postId,
 		timePosted,
 		views,
 		title,
+        accountId,
 		accountName,
 		communityName,
 		textBody,
@@ -136,7 +139,7 @@ export default function Page() {
 			} else if (showRepost) {
 				await createRepost({
 					title: input.title,
-					accountId: 11111111,
+					accountId: user.id,
 					communityId: input.communityId,
 					originalPostId: id,
 				});
@@ -184,18 +187,20 @@ export default function Page() {
 					Repost
 				</a>
 			)}
-			<a
-				className={"btn btn-secondary"}
-				onClick={() => {
-					setShowEdit(!showEdit);
-					setShowRepost(false);
-				}}
-			>
-				Edit post
-			</a>
-			<a className={"btn btn-danger"} href={"/posts"} onClick={onDelete}>
-				Delete post
-			</a>
+            {user && user.id == accountId && <>
+                <a
+                    className={"btn btn-secondary"}
+                    onClick={() => {
+                        setShowEdit(!showEdit);
+                        setShowRepost(false);
+                    }}
+                >
+                    Edit post
+                </a>
+                <a className={"btn btn-danger"} href={"/posts"} onClick={onDelete}>
+                    Delete post
+                </a>
+            </>}
 			{showEdit && (
 				<Form
 					onSubmit={onSubmit}
