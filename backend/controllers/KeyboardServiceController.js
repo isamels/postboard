@@ -44,7 +44,7 @@ router.get("/sizes/count", async (req, res) => {
     }
 });
 
-router.get("/curatons/item-coiunt", async (req, res) => {
+router.get("/curations/item-count", async (req, res) => {
     try {
         const result = await getKeyboardCountByCuration();
 
