@@ -38,8 +38,8 @@ export default function Page() {
             alt="Keyboard Cover" 
             style={{ width: '100%', maxHeight: '250px', objectFit: 'cover' }}
         />
-			<h5 className="mb-3">Keyboards</h5>
-            <a className={"btn btn-primary me-2"} href={"/keyboards/create"}>
+			<h3 className="mb-3 ms-1">Keyboards</h3>
+            <a className={"btn btn-primary ms-1 me-2"} href={"/keyboards/create"}>
 				Create Keyboard
 			</a>
             <a className={"btn btn-primary me-2"} href={"/keyboards/filter"}>
@@ -51,7 +51,7 @@ export default function Page() {
             <a className={"btn btn-primary"} href={"/keyboards/aggregation"}>
 				Get Aggregated Results
 			</a>
-			<div className={"d-flex flex-wrap gap-1 mb-3"}>{keyboardCards}</div>
+			<div className={"d-flex flex-wrap gap-1 mt-2 mb-3"}>{keyboardCards}</div>
 		</div>
 	);
 }

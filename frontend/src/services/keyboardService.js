@@ -6,6 +6,32 @@ const getKeyboards = async () => {
 	return await response.json();
 };
 
+const getKeyboardById = async (id) => {
+    const response = await fetch(`${API_BASE_URL}/keyboards/${id}`);
+
+    return await response.json();
+}
+
+const updateKeyboard = async (id, keyboard) => {
+	const response = await fetch(`${API_BASE_URL}/keyboards/${id}`, {
+		method: "PUT",
+		headers: {
+			"Content-Type": "application/json",
+		},
+		body: JSON.stringify(keyboard),
+	});
+
+	return await response.json();
+};
+
+const deleteKeyboard = async (id) => {
+	const response = await fetch(`${API_BASE_URL}/keyboards/${id}`, {
+		method: "DELETE",
+	});
+
+	return await response.json();
+};
+
 const projectKeyboards = async (columns) => {
     const response = await fetch(`${API_BASE_URL}/keyboards/projection?columns=${columns.join(",")}`);
 
@@ -42,12 +68,28 @@ const keyboardCountByCuration = async () => {
     return await response.json();
 }
 
+const createKeyboard = async (post) => {
+	const response = await fetch(`${API_BASE_URL}/keyboards`, {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+		},
+		body: JSON.stringify(post),
+	});
+
+	return await response.json();
+};
+
 export {
     getKeyboards,
+    getKeyboardById,
+    updateKeyboard,
+    deleteKeyboard,
     projectKeyboards,
     selectKeyboards,
     maxPriceByBrand,
     avgPriceByBrand,
     sizeCount,
-    keyboardCountByCuration
+    keyboardCountByCuration,
+    createKeyboard
 };

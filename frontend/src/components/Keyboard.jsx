@@ -9,7 +9,7 @@ export const Keyboard = ({
 	return (
 		<a
 			href={"/keyboards/" + keyboardId}
-			className={"card text-decoration-none"}
+			className={"card text-decoration-none m-1"}
 			style={{ width: "18rem" }}
 		>
 			<div className="card-body">
