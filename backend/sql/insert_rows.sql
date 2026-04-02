@@ -172,19 +172,19 @@ INSERT INTO Repost VALUES ( 99999999,
 -- Original(postId: integer, textBody: varchar(255), media: BLOB)
 INSERT INTO Original VALUES ( 11111111,
                               'originalpost1',
-                              NULL );
+                              'https://mech.land/cdn/shop/products/tran-kb-1610-2.jpg' );
 INSERT INTO Original VALUES ( 22222222,
                               'originalpost2',
-                              NULL );
+                              'https://mech.land/cdn/shop/products/tran-kb-1610-3.jpg' );
 INSERT INTO Original VALUES ( 33333333,
                               NULL,
-                              NULL );
+                              'https://mech.land/cdn/shop/products/tran-kb-1610-1.jpg' );
 INSERT INTO Original VALUES ( 44444444,
                               NULL,
-                              '12345' );
+                              'https://mech.land/cdn/shop/products/cbx-zzz-2_ae59bf8e-6f03-45ac-9042-98b58ff2d848.jpg' );
 INSERT INTO Original VALUES ( 55555555,
                               'originalpost5',
-                              '23456' );
+                              'https://mech.land/cdn/shop/products/cbx-zzz-1_fbbbaee4-7a5c-4584-9b8d-b7be88ed97e1.jpg' );
 
 -- Comment(commentId: integer, textBody: varchar(255), timeCommented: timestamp, accountId: integer, postId: integer)
 INSERT INTO "Comment" VALUES ( 11111111,

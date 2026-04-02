@@ -1,3 +1,19 @@
+DROP TABLE CurationItem;
+DROP TABLE PrivateMessage;
+DROP TABLE MarketplaceItem;
+DROP TABLE "Comment";
+DROP TABLE Repost;
+DROP TABLE Original;
+DROP TABLE ParticipatesIn;
+DROP TABLE Post;
+DROP TABLE Curation;
+DROP TABLE PostPopularity;
+DROP TABLE KeyboardSize;
+DROP TABLE KeyboardPrice;
+DROP TABLE Keyboard;
+DROP TABLE Community;
+DROP TABLE Account;
+
 CREATE TABLE Account (
     accountId INTEGER PRIMARY KEY,
     username  VARCHAR(255) UNIQUE NOT NULL,
@@ -62,7 +78,7 @@ CREATE TABLE Original (
         REFERENCES Post ( postId )
             ON DELETE CASCADE,
     textBody VARCHAR(255),
-    media    BLOB
+    media    VARCHAR(255)
 );
 
 CREATE TABLE "Comment" (
