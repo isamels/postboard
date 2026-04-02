@@ -17,8 +17,8 @@ router.post("/", async (req, res) => {
 
 	const insertResult = await createCommunity(name, description);
 
-	if (insertResult) {
-		res.json({ success: true });
+	if (insertResult.success) {
+		res.json({ success: true, id: insertResult.id });
 	} else {
 		res.status(500).json({ success: false });
 	}

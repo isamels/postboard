@@ -16,7 +16,7 @@ export const createCommunity = async (name, description) => {
 			{ autoCommit: true }
 		);
 
-		return result.rowsAffected > 0;
+		return { success: result.rowsAffected > 0, id };
 	}).catch(() => {
 		return false;
 	});
