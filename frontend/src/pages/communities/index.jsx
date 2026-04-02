@@ -1,9 +1,10 @@
 import { Card } from "@/components/Card";
-import { getCommunities } from "@/services/communityService";
+import { getActiveCommunities, getCommunities } from "@/services/communityService";
 import { useEffect, useState } from "react";
 
 export default function Page() {
 	const [communities, setCommunities] = useState([]);
+  const [showActive, setShowActive] = useState(false);
 
 	useEffect(() => {
 		const initPage = async () => {
@@ -18,15 +19,34 @@ export default function Page() {
 	const communityCards = communities.map((c) => {
 		const { communityId, name, description, timeCreated } = c;
 
+    const daysAgo = Math.floor(
+      (new Date() - new Date(timeCreated)) / (1000 * 60 * 60 * 24)
+    );
+
 		return (
 			<Card
 				key={communityId}
 				link={`/communities/${communityId}`}
 				title={name}
 				text={description}
+        daysAgo={daysAgo}
 			/>
 		);
 	});
+
+  const onActive = async () => {
+    const communities = await getActiveCommunities();
+
+    setCommunities(communities);
+    setShowActive(true);
+	};
+
+  const onAll = async () => {
+    const communities = await getCommunities();
+
+    setCommunities(communities);
+    setShowActive(false);
+	};
 
 	return (
 		<div>
@@ -34,6 +54,16 @@ export default function Page() {
       <a className={"btn btn-primary"} href={"/communities/create"}>
 				Create Community
 			</a>
+      {!showActive &&
+        <a className={"btn btn-outline-warning"} onClick={onActive}>
+          Active Communities Only
+        </a>
+      }
+      {showActive &&
+        <a className={"btn btn-outline-warning"} onClick={onAll}>
+          All Communities
+        </a>
+      }
       <a className={"btn btn-outline-light"} href={"/communities/leaderboard"}>
 				Discover Top Contributors
 			</a>

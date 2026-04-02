@@ -1,4 +1,4 @@
-export const Card = ({ link, title, text, imgUrl }) => {
+export const Card = ({ link, title, text, imgUrl, daysAgo }) => {
 	return (
 		<a
 			href={link}
@@ -9,6 +9,9 @@ export const Card = ({ link, title, text, imgUrl }) => {
 			<div className="card-body">
 				<h5 className="card-title">{title}</h5>
 				<p className="card-text">{text}</p>
+        {daysAgo !== null && daysAgo !== undefined &&
+          <em>Created {daysAgo} days ago</em>
+        }
 			</div>
 		</a>
 	);
