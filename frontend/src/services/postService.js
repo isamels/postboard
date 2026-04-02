@@ -88,6 +88,18 @@ const deleteRepost = async (id) => {
 	return await response.json();
 };
 
+const selectOriginals = async (query) => {
+  const response = await fetch(`${API_BASE_URL}/originals/selection?query=${JSON.stringify(query)}`);
+
+	return await response.json();
+}
+
+const selectReposts = async (query) => {
+  const response = await fetch(`${API_BASE_URL}/reposts/selection?query=${JSON.stringify(query)}`);
+
+	return await response.json();
+}
+
 export {
 	createOriginal,
 	createRepost,
@@ -99,4 +111,6 @@ export {
 	getReposts,
 	updateOriginal,
 	updateRepost,
+  selectOriginals,
+  selectReposts
 };
