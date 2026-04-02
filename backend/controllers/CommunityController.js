@@ -6,8 +6,9 @@ import {
 	getCommunityById,
 	getCommunityParticipants,
 	updateCommunity,
-    getProjectedCommunities,
-    getSelectedCommunities,
+  getProjectedCommunities,
+  getSelectedCommunities,
+  getTopContributors
 } from "../repositories/CommunityRepository.js";
 
 export const router = express.Router();
@@ -54,6 +55,12 @@ router.get("/selection", async (req, res) => {
     } catch (err) {
         return res.status(500).json({ error: err.message });
     }
+});
+
+router.get("/leaderboard", async (req, res) => {
+	const contributors = await getTopContributors();
+
+	return res.json(contributors);
 });
 
 router.get("/:id/participants", async (req, res) => {

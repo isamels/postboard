@@ -146,3 +146,23 @@ export const getSelectedCommunities = async (selectionQuery) => {
         return result.rows.map((row) => new Community(row));
     });
 };
+
+export const getTopContributors = async () => {
+  return withOracleDB(async (connection) => {
+		const result = await connection.execute(
+			`SELECT USERNAME
+       FROM ACCOUNT a
+       WHERE NOT EXISTS
+       ((SELECT COMMUNITYID
+         FROM COMMUNITY c)
+         MINUS
+         (SELECT COMMUNITYID
+          FROM POST p
+          WHERE p.ACCOUNTID = a.ACCOUNTID))`
+		);
+
+    return result.rows;
+	}).catch(() => {
+		return [];
+	});
+};
