@@ -5,32 +5,32 @@ import { useRouter } from "next/router";
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const router = useRouter();
+    const router = useRouter();
 
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  
-  useEffect(() => {
-    const token = localStorage.getItem("token");
+    const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
 
-    if (token) {
-      const decoded = jwtDecode(token);
-      setUser({ id: decoded.id });
-    } else {
-      localStorage.removeItem("token");
-      setUser(null);
-    }
+    useEffect(() => {
+        const token = localStorage.getItem("token");
 
-    setLoading(false);
-  }, [router.pathname]);
+        if (token) {
+            const decoded = jwtDecode(token);
+            setUser({ id: decoded.id });
+        } else {
+            localStorage.removeItem("token");
+            setUser(null);
+        }
 
-  return (
-    <AuthContext.Provider value={{ user, setUser, loading }}>
-      {children}
-    </AuthContext.Provider>
-  );
+        setLoading(false);
+    }, [router.pathname]);
+
+    return (
+        <AuthContext.Provider value={{ user, setUser, loading }}>
+            {children}
+        </AuthContext.Provider>
+    );
 };
 
 export const useAuth = () => {
-  return useContext(AuthContext);
+    return useContext(AuthContext);
 };

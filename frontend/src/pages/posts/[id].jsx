@@ -20,7 +20,7 @@ export default function Page() {
 	const { id, repost } = router.query;
 	const isRepost = repost === "true";
 
-  const { user } = useAuth();
+    const { user } = useAuth();
 
 	const [post, setPost] = useState({});
 	const [input, setInput] = useState({});
@@ -100,7 +100,7 @@ export default function Page() {
 		timePosted,
 		views,
 		title,
-    accountId,
+        accountId,
 		accountName,
 		communityName,
 		textBody,
@@ -187,20 +187,20 @@ export default function Page() {
 					Repost
 				</a>
 			)}
-      {user && user.id == accountId && <>
-        <a
-          className={"btn btn-secondary"}
-          onClick={() => {
-            setShowEdit(!showEdit);
-            setShowRepost(false);
-          }}
-        >
-          Edit post
-        </a>
-        <a className={"btn btn-danger"} href={"/posts"} onClick={onDelete}>
-          Delete post
-        </a>
-      </>}
+            {user && user.id == accountId && <>
+                <a
+                    className={"btn btn-secondary"}
+                    onClick={() => {
+                        setShowEdit(!showEdit);
+                        setShowRepost(false);
+                    }}
+                >
+                    Edit post
+                </a>
+                <a className={"btn btn-danger"} href={"/posts"} onClick={onDelete}>
+                    Delete post
+                </a>
+            </>}
 			{showEdit && (
 				<Form
 					onSubmit={onSubmit}

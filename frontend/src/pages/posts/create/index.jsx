@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/pages/AuthProvider";
 
 export default function Page() {
-  const { user, setUser } = useAuth();
+    const { user, setUser } = useAuth();
 
 	const [input, setInput] = useState({
 		title: "",
@@ -17,9 +17,9 @@ export default function Page() {
 	const [communities, setCommunities] = useState([]);
 
 	useEffect(() => {
-    if (!user) {
-      return;
-    }
+        if (!user) {
+            return;
+        }
 
 		const initPage = async () => {
 			const communities = await getCommunities();
@@ -33,9 +33,9 @@ export default function Page() {
 	const onSubmit = async (e) => {
 		try {
 			await createOriginal({
-        ...input,
-        accountId: user.id
-      });
+                ...input,
+                accountId: user.id
+            });
 
 			setInput({
 				title: "",

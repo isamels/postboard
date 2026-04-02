@@ -20,8 +20,7 @@ router.post("/", async (req, res) => {
 	const newAccount = await createAccount(username, password, bio);
 
 	if (newAccount) {
-    const token = jwt.sign({ id: newAccount.accountId }, process.env.JWT_SECRET, { expiresIn: "1h" });
-
+        const token = jwt.sign({ id: newAccount.accountId }, process.env.JWT_SECRET, { expiresIn: "1h" });
 		res.json({ success: true, token });
 	} else {
 		res.status(500).json({ success: false });
@@ -74,8 +73,7 @@ router.post("/authorize", async (req, res) => {
 	const account = await authorize(username, password);
 
 	if (account) {
-    const token = jwt.sign({ id: account.accountId }, process.env.JWT_SECRET, { expiresIn: "1h" });
-
+const token = jwt.sign({ id: account.accountId }, process.env.JWT_SECRET, { expiresIn: "1h" });
 		res.json({ success: true, token });
 	} else {
 		res.status(500).json({ success: false });

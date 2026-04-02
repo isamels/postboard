@@ -45,7 +45,7 @@ export const Form = ({
 							value={input.communityId || ""}
 							onChange={onChange}
 						>
-              <option value={null}></option>
+                            <option value={null}></option>
 							{communities.map((c) => (
 								<option value={c.communityId}>{c.name}</option>
 							))}

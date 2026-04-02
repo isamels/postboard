@@ -3,30 +3,30 @@ import { getAccountById } from "@/services/accountService";
 import { useEffect, useState } from "react";
 
 export default function Page() {
-  const { user } = useAuth();
-  const [account, setAccount] = useState({});
+    const { user } = useAuth();
+    const [account, setAccount] = useState({});
 
-  useEffect(() => {
-    if (!user) {
-      return;
-    }
+    useEffect(() => {
+        if (!user) {
+            return;
+        }
 
-		const initPage = async () => {
-      try {
-        const account = await getAccountById(user.id);
+        const initPage = async () => {
+            try {
+                const account = await getAccountById(user.id);
 
-        setAccount(account[0]);
-      } catch (err) {
-        console.log("something went wrong");
-      }
-		};
+                setAccount(account[0]);
+            } catch (err) {
+                console.log("something went wrong");
+            }
+        };
 
-		initPage();
-	}, [user]);
+        initPage();
+    }, [user]);
 
-  return (
-    <div>
-      Hi {account.username}!
-    </div>
-  );
+    return (
+        <div>
+            Hi {account.username}!
+        </div>
+    );
 }

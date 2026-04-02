@@ -91,9 +91,9 @@ export const authorize = async (username, password) => {
 		const account = new Account(result.rows[0]);
 
 		if ( account !== null && account.username === username && account.password === password ) {
-      return account;
-    }
+            return account;
+        }
     
-    return false;
+        return false;
 	});
 };
