@@ -154,9 +154,9 @@ export default function Page() {
 	const onDelete = async (e) => {
 		try {
 			if (!isRepost) {
-				await deleteOriginal(id, input);
+				await deleteOriginal(id);
 			} else {
-				await deleteRepost(id, input);
+				await deleteRepost(id);
 			}
 		} catch (err) {
 			console.log("something went wrong");
