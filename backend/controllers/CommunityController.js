@@ -8,6 +8,7 @@ import {
 	updateCommunity,
   getProjectedCommunities,
   getSelectedCommunities,
+  getActiveCommunities,
   getTopContributors
 } from "../repositories/CommunityRepository.js";
 
@@ -55,6 +56,12 @@ router.get("/selection", async (req, res) => {
     } catch (err) {
         return res.status(500).json({ error: err.message });
     }
+});
+
+router.get("/active", async (req, res) => {
+	const communities = await getActiveCommunities();
+
+	return res.json(communities);
 });
 
 router.get("/leaderboard", async (req, res) => {
