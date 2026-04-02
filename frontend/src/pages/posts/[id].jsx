@@ -1,4 +1,4 @@
-import { Form } from "@/components/Form";
+import { PostForm } from "@/components/PostForm";
 import { Post } from "@/components/Post";
 import { getAccountById } from "@/services/accountService";
 import { getCommunities, getCommunityById } from "@/services/communityService";
@@ -178,7 +178,7 @@ export default function Page() {
 			/>
 			{!isRepost && (
 				<a
-					className={"btn btn-primary"}
+					className={"btn btn-primary ms-1 mb-2 me-1"}
 					onClick={() => {
 						setShowRepost(!showRepost);
 						setShowEdit(false);
@@ -189,7 +189,7 @@ export default function Page() {
 			)}
             {user && user.id == accountId && <>
                 <a
-                    className={"btn btn-secondary me-2"}
+                    className={"btn btn-secondary ms-1 me-2 mb-2"}
                     onClick={() => {
                         setShowEdit(!showEdit);
                         setShowRepost(false);
@@ -197,12 +197,12 @@ export default function Page() {
                 >
                     Edit post
                 </a>
-                <a className={"btn btn-danger"} href={"/posts"} onClick={onDelete}>
+                <a className={"btn btn-danger mb-2"} href={"/posts"} onClick={onDelete}>
                     Delete post
                 </a>
             </>}
 			{showEdit && (
-				<Form
+				<PostForm
 					onSubmit={onSubmit}
 					onChange={onChange}
 					input={input}
@@ -211,7 +211,7 @@ export default function Page() {
 				/>
 			)}
 			{showRepost && (
-				<Form
+				<PostForm
 					onSubmit={onSubmit}
 					onChange={onChange}
 					input={input}

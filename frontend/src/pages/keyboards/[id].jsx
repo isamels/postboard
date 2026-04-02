@@ -93,7 +93,7 @@ export default function Page() {
 	            description={description}
 			/>
             <button 
-                className="btn btn-secondary me-2" 
+                className="btn btn-secondary ms-1 me-2" 
                 onClick={() => setIsEditing(!isEditing)}
             >
                     {isEditing ? "Cancel" : "Edit Keyboard"}

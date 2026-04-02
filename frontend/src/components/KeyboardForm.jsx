@@ -52,7 +52,7 @@ export const KeyboardForm = ({
                 </div>
 
                 <div className="m-2">
-                    <label htmlFor="description">Description:    </label>
+                    <label htmlFor="description">Description: </label>
                     <input
                         type="text"
                         name="description"
@@ -61,11 +61,9 @@ export const KeyboardForm = ({
                         onChange={onChange}
                     />
                 </div>
-                <p>before form</p>
             </form>
-            <p>after form</p>
             {type == "edit" ? (
-				<a className={"btn btn-primary"} onClick={onSubmit}>
+				<a className={"btn btn-primary ms-1"} onClick={onSubmit}>
 					Update keyboard
 				</a>
 			) : (

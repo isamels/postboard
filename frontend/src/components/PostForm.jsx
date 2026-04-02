@@ -1,4 +1,4 @@
-export const Form = ({
+export const PostForm = ({
 	onSubmit,
 	onChange,
 	input,
@@ -9,7 +9,7 @@ export const Form = ({
 	return (
 		<div>
 			<form>
-				<label htmlFor="title">Title</label>
+				<label htmlFor="title">Title:</label>
 				<input
 					type="text"
 					name="title"
@@ -19,14 +19,14 @@ export const Form = ({
 				/>
 				{type != "repost" && !isRepost && (
 					<>
-						<label htmlFor="textBody">Description</label>
+						<label htmlFor="textBody">Description:</label>
 						<textarea
 							name="textBody"
 							id="textBody"
 							value={input.textBody || ""}
 							onChange={onChange}
 						/>
-						<label htmlFor="media">Media</label>
+						<label htmlFor="media">Media:</label>
 						<input
 							type="text"
 							name="media"
@@ -38,7 +38,7 @@ export const Form = ({
 				)}
 				{type != "edit" && (
 					<>
-						<label htmlFor="communityId">Community</label>
+						<label htmlFor="communityId">Community:</label>
 						<select
 							name="communityId"
 							id="communityId"
@@ -54,11 +54,11 @@ export const Form = ({
 				)}
 			</form>
 			{type == "edit" ? (
-				<a className={"btn btn-primary"} onClick={onSubmit}>
+				<a className={"btn btn-primary ms-1 mt-2"} onClick={onSubmit}>
 					Update post
 				</a>
 			) : (
-				<a className={"btn btn-primary"} onClick={onSubmit} href={"/posts"}>
+				<a className={"btn btn-primary m-2"} onClick={onSubmit} href={"/posts"}>
 					Upload
 				</a>
 			)}

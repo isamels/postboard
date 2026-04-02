@@ -1,4 +1,4 @@
-import { Form } from "@/components/Form";
+import { PostForm } from "@/components/PostForm";
 import { getCommunities } from "@/services/communityService";
 import { createOriginal } from "@/services/postService";
 import { useEffect, useState } from "react";
@@ -60,7 +60,7 @@ export default function Page() {
 	return (
 		<div>
 			<p>Create Posts Here</p>
-			<Form
+			<PostForm
 				onSubmit={onSubmit}
 				onChange={onChange}
 				input={input}

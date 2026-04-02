@@ -98,11 +98,11 @@ export default function Page() {
 
 	return (
 		<div>
-			<h5>Posts</h5>
+			<h3 className="ms-1 mb-3 mt-1">Posts</h3>
 			<a className={"btn btn-primary"} href={"/posts/create"}>
 				Create Post
 			</a>
-			<div className={"d-flex flex-wrap gap-1 mb-3"}>{postCards}</div>
+			<div className={"d-flex flex-wrap gap-1 mb-3 mt-2"}>{postCards}</div>
 		</div>
 	);
 }
