@@ -1,4 +1,3 @@
-import { Card } from "@/components/Card";
 import { Keyboard } from "@/components/Keyboard";
 import { getKeyboards } from "@/services/keyboardService";
 import { useEffect, useState } from "react";
@@ -19,17 +18,14 @@ export default function Page() {
 	const keyboardCards = keyboards.map((k) => {
 		const { keyboardId, name, brand, numKeys, price, description } = k;
 
-		const title = `${brand} ${name}`;
-
 		return (
 			<Keyboard
-				key={keyboardId}
-				link={`/keyboards/${keyboardId}`}
-				title={title}
-				text={description}
-				imgUrl={
-					"https://cdn.mos.cms.futurecdn.net/XCVB9qCBvYkPR3y28TbyxC-1200-80.jpg.webp"
-				}
+                keyboardId={keyboardId}
+                name={name}
+                brand={brand}
+                numKeys={numKeys}
+                price={price}
+	            description={description}
 			/>
 		);
 	});

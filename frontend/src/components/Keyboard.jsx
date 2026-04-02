@@ -13,13 +13,13 @@ export const Keyboard = ({
 			style={{ width: "18rem" }}
 		>
 			<div className="card-body">
-				<h5 className="card-title">{name} name</h5>
-				<p className="card-text">{brand} brand</p>
+				<h5 className="card-title">{name}</h5>
+				<p className="card-text">{brand}</p>
 				<p>
                     Number of keys: {numKeys}<br></br>
                     Price: ${price}
                 </p>
-				<em>{description} description</em>
+				<em>{description}</em>
 			</div>
 		</a>
 	);
