@@ -84,9 +84,21 @@ export const getProjectedCurationItems = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-		return { success: true, result: result.rows };
-	}).catch((err) => {
-		return { success: false, error: err.message };
+    const columnMap = {
+      CURATIONID: "curationId",
+      KEYBOARDID: "keyboardId"
+    };
+    
+		return result.rows.map((row) => {
+      const obj = {};
+
+      for (const col of checkedColumns) {
+        const key = columnMap[col];
+        obj[key] = row[col];
+      }
+
+      return obj;
+    });
 	});
 };
 
@@ -107,8 +119,6 @@ export const getSelectedCurationItems = async (selectionQuery) => {
             { outFormat : oracledb.OUT_FORMAT_OBJECT }
         );
         
-        return { success: true, data: result.rows };
-    }).catch((err) => {
-        return { success: false, error: err.message };
+        return result.rows.map((row) => new CurationItem(row));
     });
 };

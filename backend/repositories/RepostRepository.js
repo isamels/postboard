@@ -124,9 +124,26 @@ export const getProjectedReposts = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-		return { success: true, result: result.rows };
-	}).catch((err) => {
-		return { success: false, error: err.message };
+    const columnMap = {
+      POSTID: "postId",
+      TIMEPOSTED: "timePosted",
+      VIEWS: "views",
+      TITLE: "title",
+      ACCOUNTID: "accountId",
+      COMMUNITYID: "communityId",
+      ORIGINALPOSTID: "originalPostId"
+    };
+    
+		return result.rows.map((row) => {
+      const obj = {};
+
+      for (const col of checkedColumns) {
+        const key = columnMap[col];
+        obj[key] = row[col];
+      }
+
+      return obj;
+    });
 	});
 };
 
@@ -148,8 +165,6 @@ export const getSelectedReposts = async (selectionQuery) => {
             { outFormat : oracledb.OUT_FORMAT_OBJECT }
         );
         
-        return { success: true, data: result.rows };
-    }).catch((err) => {
-        return { success: false, error: err.message };
+        return result.rows.map((row) => new Repost(row));
     });
 };

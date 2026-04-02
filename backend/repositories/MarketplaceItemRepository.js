@@ -122,9 +122,27 @@ export const getProjectedMarketplaceItems = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-		return { success: true, result: result.rows };
-	}).catch((err) => {
-		return { success: false, error: err.message };
+    const columnMap = {
+      ITEMID: "itemId",
+      TITLE: "title",
+      DESCRIPTION: "description",
+      ISSELLING: "isSelling",
+      TIMELISTED: "timeListed",
+      PRICE: "price",
+      ACCOUNTID: "accountId",
+      KEYBOARDID: "keyboardId"
+    };
+    
+		return result.rows.map((row) => {
+      const obj = {};
+
+      for (const col of checkedColumns) {
+        const key = columnMap[col];
+        obj[key] = row[col];
+      }
+
+      return obj;
+    });
 	});
 };
 
@@ -146,8 +164,6 @@ export const getSelectedMarkerplaceItems = async (selectionQuery) => {
             { outFormat : oracledb.OUT_FORMAT_OBJECT }
         );
         
-        return { success: true, data: result.rows };
-    }).catch((err) => {
-        return { success: false, error: err.message };
+        return result.rows.map((row) => new MarketplaceItem(row));
     });
 };

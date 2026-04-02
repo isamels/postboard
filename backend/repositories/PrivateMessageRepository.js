@@ -66,9 +66,25 @@ export const getProjectedPrivateMessages = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-		return { success: true, result: result.rows };
-	}).catch((err) => {
-		return { success: false, error: err.message };
+    const columnMap = {
+      MESSAGEID: "messageId",
+      TIMESENT: "timeSent",
+      TEXTCONTENT: "textContent",
+      ISREAD: "isRead",
+      SENDERID: "senderId",
+      RECEIVERID: "receiverId"
+    };
+    
+		return result.rows.map((row) => {
+      const obj = {};
+
+      for (const col of checkedColumns) {
+        const key = columnMap[col];
+        obj[key] = row[col];
+      }
+
+      return obj;
+    });
 	});
 };
 
@@ -90,8 +106,6 @@ export const getSelectedPrivateMessages = async (selectionQuery) => {
             { outFormat : oracledb.OUT_FORMAT_OBJECT }
         );
         
-        return { success: true, data: result.rows };
-    }).catch((err) => {
-        return { success: false, error: err.message };
+        return result.rows.map((row) => new PrivateMessage(row));
     });
 };
