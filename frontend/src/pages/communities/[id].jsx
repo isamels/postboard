@@ -1,5 +1,6 @@
 import { useRouter } from "next/router";
 import { PostSection } from "@/components/PostSection";
+import { CommunityForm } from "@/components/CommunityForm"
 import { ErrorMessage } from "@/components/ErrorMessage"
 import { useAuth } from "@/pages/AuthProvider";
 import { getAccountById } from "@/services/accountService";
@@ -74,14 +75,6 @@ export default function Page() {
     }
   };
 
-	const onChange = (e) => {
-		const { name, value } = e.target;
-		setInput((input) => ({
-			...input,
-			[name]: value,
-		}));
-	};
-
   const onUpdate = async () => {
 		try {
 			const response = await updateCommunity(id, input);
@@ -127,23 +120,7 @@ export default function Page() {
 
             {showForm &&
             <>
-              <form>
-                <label htmlFor="title">Name</label>
-                <input
-                  type="text"
-                  name="name"
-                  id="name"
-                  value={input.name}
-                  onChange={onChange}
-                />
-                <label htmlFor="description">Description</label>
-                <textarea
-                  name="description"
-                  id="description"
-                  value={input.description}
-                  onChange={onChange}
-                />
-              </form>
+              <CommunityForm input={input} setInput={setInput} />
               <a className={"btn btn-success"} onClick={onUpdate}>
                   Update
               </a>
