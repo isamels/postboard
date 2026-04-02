@@ -105,23 +105,23 @@ export const getProjectedCommunities = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-    const columnMap = {
-      COMMUNITYID: "communityId",
-      NAME: "name",
-      DESCRIPTION: "description",
-      TIMECREATED: "timeCreated"
-    };
-    
-		return result.rows.map((row) => {
-      const obj = {};
+        const columnMap = {
+            COMMUNITYID: "communityId",
+            NAME: "name",
+            DESCRIPTION: "description",
+            TIMECREATED: "timeCreated"
+        };
 
-      for (const col of checkedColumns) {
-        const key = columnMap[col];
-        obj[key] = row[col];
-      }
+        return result.rows.map((row) => {
+            const obj = {};
 
-      return obj;
-    });
+            for (const col of checkedColumns) {
+                const key = columnMap[col];
+                obj[key] = row[col];
+            }
+
+            return obj;
+        });
 	});
 };
 

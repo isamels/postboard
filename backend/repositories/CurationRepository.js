@@ -118,25 +118,25 @@ export const getProjectedCurations = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-    const columnMap = {
-      CURATIONID: "curationId",
-      TITLE: "title",
-      DESCRIPTION: "description",
-      TIMECREATED: "timeCreated",
-      LASTUPDATED: "lastUpdated",
-      ACCOUNTID: "accountId"
-    };
+        const columnMap = {
+            CURATIONID: "curationId",
+            TITLE: "title",
+            DESCRIPTION: "description",
+            TIMECREATED: "timeCreated",
+            LASTUPDATED: "lastUpdated",
+            ACCOUNTID: "accountId"
+        };
     
 		return result.rows.map((row) => {
-      const obj = {};
+            const obj = {};
 
-      for (const col of checkedColumns) {
-        const key = columnMap[col];
-        obj[key] = row[col];
-      }
+            for (const col of checkedColumns) {
+                const key = columnMap[col];
+                obj[key] = row[col];
+            }
 
-      return obj;
-    });
+            return obj;
+        });
 	});
 };
 

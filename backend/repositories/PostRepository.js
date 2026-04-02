@@ -30,25 +30,25 @@ export const getProjectedPosts = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-    const columnMap = {
-      POSTID: "postId",
-      TIMEPOSTED: "timePosted",
-      VIEWS: "views",
-      TITLE: "title",
-      ACCOUNTID: "accountId",
-      COMMUNITYID: "communityId"
-    };
-    
-		return result.rows.map((row) => {
-      const obj = {};
+        const columnMap = {
+            POSTID: "postId",
+            TIMEPOSTED: "timePosted",
+            VIEWS: "views",
+            TITLE: "title",
+            ACCOUNTID: "accountId",
+            COMMUNITYID: "communityId"
+        };
 
-      for (const col of checkedColumns) {
-        const key = columnMap[col];
-        obj[key] = row[col];
-      }
+        return result.rows.map((row) => {
+            const obj = {};
 
-      return obj;
-    });
+            for (const col of checkedColumns) {
+                const key = columnMap[col];
+                obj[key] = row[col];
+            }
+
+            return obj;
+        });
 	});
 };
 

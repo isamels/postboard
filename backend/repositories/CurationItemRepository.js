@@ -84,21 +84,21 @@ export const getProjectedCurationItems = async (selectedColumns) => {
 			{ autoCommit: true }
 		);
 
-    const columnMap = {
-      CURATIONID: "curationId",
-      KEYBOARDID: "keyboardId"
-    };
+        const columnMap = {
+            CURATIONID: "curationId",
+            KEYBOARDID: "keyboardId"
+        };
     
 		return result.rows.map((row) => {
-      const obj = {};
+            const obj = {};
 
-      for (const col of checkedColumns) {
-        const key = columnMap[col];
-        obj[key] = row[col];
-      }
+            for (const col of checkedColumns) {
+                const key = columnMap[col];
+                obj[key] = row[col];
+            }
 
-      return obj;
-    });
+            return obj;
+        });
 	});
 };
 

@@ -115,23 +115,23 @@ export const getProjectedAccounts = async (selectedColumns) => {
 			{ outformat: 2 }
 		);
 
-    const columnMap = {
-      ACCOUNTID: "accountId",
-      USERNAME: "username",
-      PASSWORD: "password",
-      BIO: "bio"
-    };
+        const columnMap = {
+            ACCOUNTID: "accountId",
+            USERNAME: "username",
+            PASSWORD: "password",
+            BIO: "bio"
+        };
     
-		return result.rows.map((row) => {
-      const obj = {};
+        return result.rows.map((row) => {
+            const obj = {};
 
-      for (const col of checkedColumns) {
-        const key = columnMap[col];
-        obj[key] = row[col];
-      }
+            for (const col of checkedColumns) {
+                const key = columnMap[col];
+                obj[key] = row[col];
+            }
 
-      return obj;
-    });
+            return obj;
+        });
 	});
 }
 
