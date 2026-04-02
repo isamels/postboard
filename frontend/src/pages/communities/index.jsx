@@ -31,6 +31,9 @@ export default function Page() {
 	return (
 		<div>
 			<h5>Communities</h5>
+      <a className={"btn btn-primary"} href={"/communities/create"}>
+				Create Community
+			</a>
 			<div className={"d-flex flex-wrap gap-1 mb-3"}>{communityCards}</div>
 		</div>
 	);
