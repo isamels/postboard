@@ -150,7 +150,8 @@ export const getProjectedOriginals = async (selectedColumns) => {
 
 		const result = await connection.execute(
 			`SELECT ${queryColumns}
-			 FROM ORIGINAL`,
+      FROM POST P
+      JOIN ORIGINAL o ON p.POSTID = o.POSTID`,
 			[],
 			{ autoCommit: true }
 		);
@@ -191,7 +192,8 @@ export const getSelectedOriginals = async (selectionQuery) => {
         const whereClause = queryTree.toSql(indexObj, bindParams);
         const result = await connection.execute(
             `SELECT * 
-            FROM KEYBOARD
+            FROM POST P
+            JOIN ORIGINAL o ON p.POSTID = o.POSTID
             ${whereClause ? 'WHERE ' + whereClause : ''}`,
             bindParams,
             { outFormat : oracledb.OUT_FORMAT_OBJECT }

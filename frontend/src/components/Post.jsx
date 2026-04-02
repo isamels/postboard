@@ -24,8 +24,8 @@ export const Post = ({
 				<h5 className="card-title">{title}</h5>
 				<p className="card-text">{text}</p>
 				<strong className="card-account">
-					{originalPostId ? "↳↰ Reposted" : "Posted"} by {account}
-					{community && " in " + community}
+					{originalPostId ? "↳↰ Reposted" : "Posted"} {account && " by " + account}
+					{community && " in " + community} {!(account || community) && " on your profile"}
 				</strong>
 				<p>{views} views</p>
 				<em>{daysAgo} days ago</em>
