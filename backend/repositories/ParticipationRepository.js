@@ -1,5 +1,6 @@
 import { withOracleDB } from "../db/index.js";
 import { buildSelectionTree } from "../services/SelectionService.js"
+import { Community } from "../models/Community.js";
 import oracledb from 'oracledb';
 
 export const checkJoined = async (accountId, communityId) => {
@@ -102,4 +103,21 @@ export const getSelectedParticipations = async (selectionQuery) => {
         
         return result.rows;
     });
+};
+
+export const getCommunitiesByAccount = async (accountId) => {
+  return await withOracleDB(async (connection) => {
+    const result = await connection.execute(
+			`SELECT *
+       FROM PARTICIPATESIN pi
+       JOIN COMMUNITY c ON pi.COMMUNITYID = c.COMMUNITYID
+       WHERE pi.ACCOUNTID = :accountId`,
+			{ accountId },
+			{ autoCommit: true }
+    );
+    
+		return result.rows.map((row) => new Community(row));
+	}).catch(() => {
+		return [];
+	});
 };

@@ -5,6 +5,7 @@ import {
 	getSelectedParticipations,
 	joinCommunity,
 	leaveCommunity,
+  getCommunitiesByAccount
 } from "../repositories/ParticipationRepository.js";
 
 export const router = express.Router();
@@ -71,4 +72,22 @@ router.delete("/", async (req, res) => {
 	} else {
 		res.status(500).json({ success: false });
 	}
+});
+
+router.get("/", async (req, res) => {
+  const { accountId } = JSON.parse(req.query.memberQuery);
+  console.log(accountId);
+
+	const result = await checkJoined(accountId, communityId);
+  console.log(result);
+
+	return res.json(result);
+});
+
+router.get("/communities", async (req, res) => {
+  const accountId = Number(req.query.account);
+
+	const result = await getCommunitiesByAccount(accountId);
+
+	return res.json(result);
 });
