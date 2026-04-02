@@ -1,33 +1,15 @@
 import { Post } from "@/components/Post";
 import { getAccountById } from "@/services/accountService";
 import { getCommunityById } from "@/services/communityService";
-import {
-	getOriginalById,
-	getOriginals,
-	getReposts,
-  selectOriginals,
-  selectReposts
-} from "@/services/postService";
+import { getOriginalById } from "@/services/postService";
 import { useEffect, useState } from "react";
 
-export const PostSection = ({ accountId, communityId }) => {
+export const PostSection = ({ originals, reposts, accountId, communityId }) => {
 	const [posts, setPosts] = useState([]);
 
   useEffect(() => {
 
 		const initPage = async () => {
-      let originals, reposts;
-
-      if (accountId) {
-        originals = await selectOriginals({ logic: null, column: "accountId", value: accountId });
-        reposts = await selectReposts({ logic: null, column: "accountId", value: accountId });
-      } else if (communityId) {
-        originals = await selectOriginals({ logic: null, column: "communityId", value: communityId });
-        reposts = await selectReposts({ logic: null, column: "communityId", value: communityId });
-      } else {
-        originals = await getOriginals();
-        reposts = await getReposts();
-      }
 
 			const repostsInfo = await Promise.all(
 				reposts.map(async (repost) => {
@@ -74,6 +56,8 @@ export const PostSection = ({ accountId, communityId }) => {
 					}
 				})
 			);
+
+      allPosts = allPosts.sort((a, b) => new Date(b.timePosted) - new Date(a.timePosted));
 
 			setPosts(allPosts);
 		};
