@@ -49,7 +49,7 @@ export default function Page() {
 				Show Columns
 			</a>
             <a className={"btn btn-primary"} href={"/keyboards/aggregation"}>
-				Get Aggregated Results
+				Get Statistics
 			</a>
 			<div className={"d-flex flex-wrap gap-1 mt-2 mb-3"}>{keyboardCards}</div>
 		</div>

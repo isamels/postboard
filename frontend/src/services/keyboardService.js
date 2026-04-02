@@ -44,6 +44,12 @@ const selectKeyboards = async (query) => {
 	return await response.json();
 }
 
+const minPriceByBrand = async () => {
+    const response = await fetch(`${API_BASE_URL}/keyboards-stat/brand/min-price`);
+
+    return await response.json();
+}
+
 const maxPriceByBrand = async () => {
     const response = await fetch(`${API_BASE_URL}/keyboards-stat/brand/max-price`);
 
@@ -88,6 +94,7 @@ export {
     projectKeyboards,
     selectKeyboards,
     maxPriceByBrand,
+    minPriceByBrand,
     avgPriceByBrand,
     sizeCount,
     keyboardCountByCuration,
