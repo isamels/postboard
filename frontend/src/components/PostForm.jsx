@@ -58,7 +58,7 @@ export const PostForm = ({
 					Update post
 				</a>
 			) : (
-				<a className={"btn btn-primary m-2"} onClick={onSubmit} href={"/posts"}>
+				<a className={"btn btn-primary m-2"} onClick={onSubmit}>
 					Upload
 				</a>
 			)}

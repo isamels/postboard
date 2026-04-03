@@ -1,20 +1,24 @@
 import { PostForm } from "@/components/PostForm";
+import { ErrorMessage } from "@/components/ErrorMessage";
 import { getCommunitiesByAccount } from "@/services/communityService";
 import { createOriginal } from "@/services/postService";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/pages/AuthProvider";
+import { useRouter } from "next/router";
 
 export default function Page() {
-    const { user, setUser } = useAuth();
+  const router = useRouter();
+  const { user } = useAuth();
 
 	const [input, setInput] = useState({
 		title: "",
-		accountId: 0,
+		accountId: null,
 		communityId: null,
 		textBody: "",
 		media: "",
 	});
 	const [communities, setCommunities] = useState();
+  const [error, setError] = useState("");
 
 	useEffect(() => {
         if (!user) {
@@ -31,6 +35,16 @@ export default function Page() {
 	}, [user]);
 
 	const onSubmit = async (e) => {
+    if (!input.title) {
+      setError("Title is required");
+      return;
+    }
+
+    if (!input.textBody && !input.media) {
+      setError("Description or media is required");
+      return;
+    }
+
 		try {
 			await createOriginal({
                 ...input,
@@ -44,8 +58,10 @@ export default function Page() {
 				textBody: "",
 				media: "",
 			});
+
+      router.push("/posts");
 		} catch (err) {
-			console.log("something went wrong");
+			setError("Couldn't create post");
 		}
 	};
 
@@ -68,6 +84,9 @@ export default function Page() {
           communities={communities}
           type="create"
         />
+      }
+      {error && 
+        <ErrorMessage message={error} />
       }
 		</div>
 	);
