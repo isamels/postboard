@@ -24,6 +24,7 @@ export default function Page() {
                 price: 0,
                 decsription: "",
             });
+            alert("Keyboard created!");
         } catch (err) {
             console.log("something went wrong");
         }

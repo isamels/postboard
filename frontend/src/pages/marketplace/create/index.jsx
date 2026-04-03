@@ -44,6 +44,7 @@ export default function Page() {
 		try {
 			await createMarketplaceItem({ ...input, accountId: user.id });
 
+      alert("Listing created!");
       router.push("/marketplace");
 		} catch (err) {
 			setError("Couldn't create listing");

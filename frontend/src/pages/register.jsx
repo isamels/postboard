@@ -24,6 +24,7 @@ export default function Page() {
                 const { token } = await createAccount(input);
                 localStorage.setItem("token", token);
 
+                alert("Account created!");
                 router.push("/");
             } catch (err) {
                 setError("Something went wrong");

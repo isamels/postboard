@@ -48,6 +48,7 @@ export default function Page() {
 		try {
 			await createOriginal({ ...input, accountId: user.id });
 
+      alert("Post created!");
       router.push("/posts");
 		} catch (err) {
 			setError("Couldn't create post");

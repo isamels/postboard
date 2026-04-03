@@ -68,6 +68,7 @@ export default function Page() {
       await joinCommunity(user.id, id);
   
       setJoined(true);
+      alert("Community joined!");
     } catch (err) {
       setError("Could not join");
     }
@@ -78,6 +79,7 @@ export default function Page() {
       await leaveCommunity(user.id, id);
   
       setJoined(false);
+      alert("Community left");
     } catch (err) {
       setError("Could not leave");
     }
@@ -100,6 +102,7 @@ export default function Page() {
 
       setShowForm(false);
       setError("");
+      alert("Community updated!");
 		} catch (err) {
 			setError("Could not update");
 		}
@@ -107,6 +110,7 @@ export default function Page() {
 
   const onDelete = async () => {
 		try {
+      alert("Community deleted!");
 			await deleteCommunity(id);
 		} catch (err) {
 			setError("Could not delete");
