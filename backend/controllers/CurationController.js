@@ -69,7 +69,7 @@ router.get("/:id", async (req, res) => {
 
 	const community = await getCurationById(id);
 
-	return res.json(community);
+	return res.json(community[0]);
 });
 
 router.get("/", async (req, res) => {
