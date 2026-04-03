@@ -33,7 +33,7 @@ export default function Page() {
 	return (
 		<div>
             <img 
-            src="https://cdn.thewirecutter.com/wp-content/media/2025/12/BEST-MECHANICAL-KEYBOARDS-2048px-TOP-ART-2X1-V2.jpg?width=2048&quality=75&crop=2:1&auto=webp" 
+            src="https://mech.land/cdn/shop/products/cbx-zzz-4_aab2b06d-24d5-4527-99d6-d1867e11bc4c.jpg" 
             className="img-fluid mb-3" 
             alt="Keyboard Cover" 
             style={{ width: '100%', maxHeight: '250px', objectFit: 'cover' }}

@@ -19,17 +19,13 @@ export default function Page() {
 	const communityCards = communities.map((c) => {
 		const { communityId, name, description, timeCreated } = c;
 
-    const daysAgo = Math.floor(
-      (new Date() - new Date(timeCreated)) / (1000 * 60 * 60 * 24)
-    );
-
 		return (
 			<Card
 				key={communityId}
 				link={`/communities/${communityId}`}
 				title={name}
 				text={description}
-        daysAgo={daysAgo}
+        timeStamp={timeCreated}
 			/>
 		);
 	});
@@ -50,24 +46,30 @@ export default function Page() {
 
 	return (
 		<div>
-			<h5>Communities</h5>
-      <a className={"btn btn-primary"} href={"/communities/create"}>
+      <img 
+        src="https://mech.land/cdn/shop/products/tran-kb-1610-2.jpg" 
+        className="img-fluid mb-3" 
+        alt="Keyboard Cover" 
+        style={{ width: '100%', maxHeight: '250px', objectFit: 'cover' }}
+      />
+			<h3 className="ms-1 mb-3">Communities</h3>
+      <a className={"btn btn-primary ms-1 me-2"} href={"/communities/create"}>
 				Create Community
 			</a>
+      <a className={"btn btn-outline-warning me-2"} href={"/communities/leaderboard"}>
+				Discover Top Contributors
+			</a>
       {!showActive &&
-        <a className={"btn btn-outline-warning"} onClick={viewActive}>
+        <a className={"btn btn-outline-light me-2"} onClick={viewActive}>
           Active Communities Only
         </a>
       }
       {showActive &&
-        <a className={"btn btn-outline-warning"} onClick={viewAll}>
+        <a className={"btn btn-outline-light me-2"} onClick={viewAll}>
           All Communities
         </a>
       }
-      <a className={"btn btn-outline-light"} href={"/communities/leaderboard"}>
-				Discover Top Contributors
-			</a>
-			<div className={"d-flex flex-wrap gap-1 mb-3"}>{communityCards}</div>
+			<div className={"d-flex flex-wrap gap-1 mt-2 mb-3"}>{communityCards}</div>
 		</div>
 	);
 }

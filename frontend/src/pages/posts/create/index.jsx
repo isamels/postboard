@@ -46,18 +46,7 @@ export default function Page() {
     }
 
 		try {
-			await createOriginal({
-                ...input,
-                accountId: user.id
-            });
-
-			setInput({
-				title: "",
-				accountId: 0,
-				communityId: null,
-				textBody: "",
-				media: "",
-			});
+			await createOriginal({ ...input, accountId: user.id });
 
       router.push("/posts");
 		} catch (err) {

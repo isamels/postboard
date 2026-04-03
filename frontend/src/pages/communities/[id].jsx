@@ -119,7 +119,7 @@ export default function Page() {
           <h4>{community.description}</h4>
 
           {!joined &&
-          <a className={"btn btn-primary"} onClick={onJoin}>Join {community.name}!</a>}
+          <a className={"btn btn-primary "} onClick={onJoin}>Join {community.name}!</a>}
 
           {joined &&
           <>

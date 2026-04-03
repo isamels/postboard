@@ -35,9 +35,9 @@ export default function Page() {
 
     return (
         <div>
-            Hi {account.username}!
+            <h1>{account.username}'s Profile</h1>
 
-            <h3>Your Posts</h3>
+            <h3 className="ms-1 mb-3">Your Posts</h3>
             <PostSection originals={originals} reposts={reposts} accountId={user.id}/>
         </div>
     );

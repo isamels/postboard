@@ -95,7 +95,7 @@ const postCards = posts.map((p) => {
 
   return (
     <div>
-      <div className={"d-flex flex-wrap gap-1 mb-3"}>{postCards}</div>
+      <div className={"d-flex flex-wrap gap-1 mt-2 mb-3"}>{postCards}</div>
     </div>
   );
 }

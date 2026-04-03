@@ -23,7 +23,7 @@ export default function Page() {
           <li>{account.USERNAME} with {account.POSTCOUNT} posts!</li>
         ))}
       </ol>
-      <a className={"btn btn-secondary"} href={"/posts"}>
+      <a className={"btn btn-outline-warning ms-1 m-2"} href={"/posts"}>
 				Back
 			</a>
 		</div>

@@ -24,7 +24,7 @@ export default function Page() {
           <li>{account.USERNAME}</li>
         ))}
       </ul>
-      <a className={"btn btn-secondary"} href={"/communities"}>
+      <a className={"btn btn-outline-warning ms-1 me-2"} href={"/communities"}>
 				Back
 			</a>
 		</div>

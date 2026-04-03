@@ -34,13 +34,13 @@ export default function Page() {
 
 	return (
 		<div>
-			<p>Create Communities Here</p>
+			<h2 className="ms-1 mb-3">Create Community</h2>
       {error && <ErrorMessage message={error} />}
 			<CommunityForm input={input} setInput={setInput}/>
-			<a className={"btn btn-primary"} onClick={onSubmit}>
+			<a className={"btn btn-success ms-1 me-2"} onClick={onSubmit}>
 					Create
 			</a>
-			<a className={"btn btn-secondary"} href={"/communities"}>
+			<a className={"btn btn-outline-danger me-2"} href={"/communities"}>
 					Cancel
 			</a>
 		</div>

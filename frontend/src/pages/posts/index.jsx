@@ -25,11 +25,17 @@ export default function Page() {
 
 	return (
 		<div>
-			<h3 className="ms-1 mb-3 mt-1">Posts</h3>
-			<a className={"btn btn-primary"} href={"/posts/create"}>
+      <img 
+        src="https://mech.land/cdn/shop/files/kb-ginkgo.jpg" 
+        className="img-fluid mb-3" 
+        alt="Keyboard Cover" 
+        style={{ width: '100%', maxHeight: '250px', objectFit: 'cover' }}
+      />
+			<h3 className="ms-1 mb-3">Posts</h3>
+			<a className={"btn btn-primary ms-1 me-2"} href={"/posts/create"}>
 				Create Post
 			</a>
-      <a className={"btn btn-outline-light"} href={"/posts/leaderboard"}>
+      <a className={"btn btn-outline-warning me-2"} href={"/posts/leaderboard"}>
 				Leaderboard
 			</a>
 			<PostSection originals={originals} reposts={reposts}/>
