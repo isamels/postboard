@@ -211,7 +211,7 @@ export const getTopPosters = async () => {
         JOIN POST p ON o.POSTID = p.POSTID
         JOIN ACCOUNT a ON p.ACCOUNTID = a.ACCOUNTID
         GROUP BY a.USERNAME
-        HAVING COUNT(*) > 1
+        HAVING COUNT(*) >= 3
         ORDER BY POSTCOUNT DESC`
 		);
 
