@@ -128,7 +128,7 @@ export const getProjectedKeyboards = async (selectedColumns) => {
             return obj;
         });
 	});
-}
+};
 
 export const getSelectedKeyboards = async (selectionQuery) => {
     return await withOracleDB(async (connection) => {
