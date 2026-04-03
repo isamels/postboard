@@ -13,17 +13,22 @@ export default function Page() {
   const [error, setError] = useState("");
 
 	const onSubmit = async (e) => {
+    if (input.name == "" || input.description == "") {
+      setError("Name and description are required");
+      return;
+    }
+
 		try {
 			const response = await createCommunity(input);
       if (!response.success) {
-        setError("Name and description are required");
+        setError("Couldn't create community");
         return;
       }
       await joinCommunity(user.id, response.id);
 
       router.push("/communities");
 		} catch (err) {
-			setError("Something went wrong");
+			setError("Couldn't create community");
 		}
 	};
 

@@ -84,10 +84,15 @@ export default function Page() {
   };
 
   const onUpdate = async () => {
+    if (input.name == "" || input.description == "") {
+      setError("Name and description are required");
+      return;
+    }
+
 		try {
 			const response = await updateCommunity(id, input);
       if (!response.success) {
-        setError("Name and description are required");
+        setError("Could not update");
         return;
       }
 
@@ -112,8 +117,6 @@ export default function Page() {
       <div>
           <h1>{community.name}</h1>
           <h4>{community.description}</h4>
-          
-          {error && <ErrorMessage message={error} />}
 
           {!joined &&
           <a className={"btn btn-primary"} onClick={onJoin}>Join {community.name}!</a>}
@@ -134,6 +137,8 @@ export default function Page() {
               </a>
             </>
             }
+          
+            {error && <ErrorMessage message={error} />}
 
             <h3>Community Posts</h3>
             <PostSection originals={originals} reposts={reposts} communityId={id}/>

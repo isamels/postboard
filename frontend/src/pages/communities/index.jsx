@@ -34,14 +34,14 @@ export default function Page() {
 		);
 	});
 
-  const onActive = async () => {
+  const viewActive = async () => {
     const communities = await getActiveCommunities();
 
     setCommunities(communities);
     setShowActive(true);
 	};
 
-  const onAll = async () => {
+  const viewAll = async () => {
     const communities = await getCommunities();
 
     setCommunities(communities);
@@ -55,12 +55,12 @@ export default function Page() {
 				Create Community
 			</a>
       {!showActive &&
-        <a className={"btn btn-outline-warning"} onClick={onActive}>
+        <a className={"btn btn-outline-warning"} onClick={viewActive}>
           Active Communities Only
         </a>
       }
       {showActive &&
-        <a className={"btn btn-outline-warning"} onClick={onAll}>
+        <a className={"btn btn-outline-warning"} onClick={viewAll}>
           All Communities
         </a>
       }
