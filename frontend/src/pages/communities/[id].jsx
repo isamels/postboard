@@ -115,24 +115,24 @@ export default function Page() {
 
   return (
       <div>
-          <h1>{community.name}</h1>
-          <h4>{community.description}</h4>
+          <h2 className="ms-1 mb-3">{community.name}</h2>
+          <h4>About us: {community.description}</h4>
 
           {!joined &&
-          <a className={"btn btn-primary "} onClick={onJoin}>Join {community.name}!</a>}
+          <a className={"btn btn-primary ms-1 me-2"} onClick={onJoin}>Join {community.name}!</a>}
 
           {joined &&
           <>
-            <a className={"btn btn-secondary"} onClick={() => { setShowForm(!showForm); }}>
+            <a className={"btn btn-secondary me-2"} onClick={() => { setShowForm(!showForm); }}>
               Edit details
             </a>
-            <a className={"btn btn-outline-light"} onClick={onLeave}>Leave {community.name} :(</a>
-            <a className={"btn btn-danger"} onClick={onDelete} href={"/communities"}>Delete forever (nooo)</a>
+            <a className={"btn btn-outline-light me-2"} onClick={onLeave}>Leave {community.name} :(</a>
+            <a className={"btn btn-danger me-2"} onClick={onDelete} href={"/communities"}>Delete forever (nooo)</a>
 
             {showForm &&
             <>
               <CommunityForm input={input} setInput={setInput} />
-              <a className={"btn btn-success"} onClick={onUpdate}>
+              <a className={"btn btn-success ms-1 me-2"} onClick={onUpdate}>
                   Update
               </a>
             </>
