@@ -52,20 +52,22 @@ export const MarketplaceForm = ({
           />
         </div>
         
-        <div className="m-2">
-          <label htmlFor="keyboardId">Keyboard:</label>
-          <select
-            name="keyboardId"
-            id="keyboardId"
-            value={input.keyboardId}
-            onChange={onChange}
-          >
-            <option value={null}></option>
-            {keyboards.map((k) => (
-              <option value={k.keyboardId}>{k.name}</option>
-            ))}
-          </select>
-        </div>
+        {keyboards &&
+          <div className="m-2">
+            <label htmlFor="keyboardId">Keyboard:</label>
+            <select
+              name="keyboardId"
+              id="keyboardId"
+              value={input.keyboardId}
+              onChange={onChange}
+            >
+              <option value={null}></option>
+              {keyboards.map((k) => (
+                <option value={k.keyboardId}>{k.name}</option>
+              ))}
+            </select>
+          </div>
+        }
 			</form>
       <a className={"btn btn-success ms-1 mt-2"} onClick={onSubmit}>
         Upload listing
