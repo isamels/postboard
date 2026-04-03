@@ -42,13 +42,13 @@ export default function Page() {
             <a className={"btn btn-primary ms-1 me-2"} href={"/keyboards/create"}>
 				Create Keyboard
 			</a>
-            <a className={"btn btn-primary me-2"} href={"/keyboards/filter"}>
+            <a className={"btn btn-outline-warning me-2"} href={"/keyboards/filter"}>
 				Filter Keyboards
 			</a>
-            <a className={"btn btn-primary me-2"} href={"/keyboards/projection"}>
+            <a className={"btn btn-outline-light me-2"} href={"/keyboards/projection"}>
 				View Attributes
 			</a>
-            <a className={"btn btn-primary"} href={"/keyboards/aggregation"}>
+            <a className={"btn btn-outline-info"} href={"/keyboards/aggregation"}>
 				Get Statistics
 			</a>
 			<div className={"d-flex flex-wrap gap-1 mt-2 mb-3"}>{keyboardCards}</div>
