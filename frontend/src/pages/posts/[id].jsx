@@ -147,9 +147,10 @@ export default function Page() {
       }
 
       setShowEdit(false);
+      alert("Post updated!");
       setError("");
 		} catch (err) {
-			setError("Something went wrong");
+			setError("Couldn't update post");
 		}
 	};
 
@@ -168,21 +169,23 @@ export default function Page() {
       });
 
 			setShowRepost(false);
+      alert("Repost created!");
       router.push("/posts");
 		} catch (err) {
-			setError("Something went wrong");
+			setError("Couldn't create repost");
 		}
 	};
 
 	const onDelete = async (e) => {
 		try {
+      alert("Post deleted!");
 			if (!isRepost) {
 				await deleteOriginal(id);
 			} else {
 				await deleteRepost(id);
 			}
 		} catch (err) {
-			setError("Something went wrong");
+			setError("Couldn't delete post");
 		}
 	};
 

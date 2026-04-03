@@ -45,6 +45,7 @@ export default function Page() {
             });
 
             router.push("/keyboards");
+            alert("Keyboard created!");
         } catch (err) {
             setError("Couldn't create keyboard!");
         }

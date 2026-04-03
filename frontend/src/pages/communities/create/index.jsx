@@ -26,6 +26,7 @@ export default function Page() {
       }
       await joinCommunity(user.id, response.id);
 
+      alert("Community created!");
       router.push("/communities");
 		} catch (err) {
 			setError("Couldn't create community");

@@ -86,6 +86,7 @@ export default function Page() {
       });
 
       setShowForm(false);
+      alert("Listing udpated!");
       setError("");
     } catch (err) {
       setError("Couldn't update listing");
@@ -94,6 +95,7 @@ export default function Page() {
 
   const onDelete = async (e) => {
     try {
+      alert("Listing deleted!");
       await deleteMarketplaceItem(id);
     } catch (err) {
       setError("Couldn't delete listing");

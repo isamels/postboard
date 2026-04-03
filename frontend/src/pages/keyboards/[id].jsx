@@ -65,6 +65,7 @@ export default function Page() {
                 });
 
                 setIsEditing(false);
+                alert("Keyboard updated!");
             }
             
         } catch (err) {
@@ -75,6 +76,7 @@ export default function Page() {
 
     const onDelete = async (e) => {
         try {
+          alert("Keyboard deleted!");
             await deleteKeyboard(id);
         } catch (err) {
             // <ErrorMessage message={err}></>
