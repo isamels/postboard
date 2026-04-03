@@ -221,7 +221,7 @@ INSERT INTO Community VALUES ( 44444444,
 INSERT INTO Community VALUES ( 55555555,
                                'community5',
                                'description5',
-                               TO_TIMESTAMP('2026-05-05 05:20:26',
+                               TO_TIMESTAMP('2026-01-05 05:20:26',
                                             'YYYY-MM-DD HH24:MI:SS') );
 
 -- ParticipatesIn(accountId: integer, communityId: integer)
