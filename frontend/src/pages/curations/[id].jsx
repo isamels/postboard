@@ -45,6 +45,7 @@ export default function Page() {
 	return (
 		<div>
 			<h1 className="mb-3 ms-1">{curation.title}</h1>
+			<h2>{curation.description}</h2>
 			<div className={"d-flex flex-wrap gap-1 mt-2 mb-3"}>{keyboardCards}</div>
 		</div>
 	);
