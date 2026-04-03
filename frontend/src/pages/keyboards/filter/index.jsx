@@ -33,9 +33,11 @@ export default function Page() {
         if (error)
             setError("");
 
+        const stateKey = name === "attribute" ? "column" : name;
+
         setInput((input) => ({
             ...input,
-            [name]: value,
+            [stateKey]: value,
         }));
     };
 
@@ -47,11 +49,11 @@ export default function Page() {
             return;
         }
         if (!input.column) {
-            setError("Missing column to filter by!");
+            setError("Missing attribute to filter by!");
             return;
         }
         if (!columns.includes(input.column.toLowerCase())) {
-            setError("Invalid column to filter by!");
+            setError("Invalid attribute to filter by!");
             return;
         }
         if (!input.value) {
@@ -74,7 +76,7 @@ export default function Page() {
             children: [...prev.children, newRule],
         }))
 
-        setInput({logic: null, column: "", value: ""});
+        setInput({ logic: null, column: "", value: "" });
         setError("");
     }
 
@@ -83,7 +85,7 @@ export default function Page() {
             const data = await selectKeyboards(addedQueries);
             setResults(data);
         } catch (err) {
-            console.error(err);
+            console.log(err);
         }
     };
 
@@ -91,7 +93,10 @@ export default function Page() {
         setAddedQueries({
             logic: null,
             children: [],
-        })
+        });
+        
+        setInput({ logic: null, column: "", value: "" });
+        setError("");
     };
 
     const keyboardCards = results.map((k) => {
@@ -122,6 +127,7 @@ export default function Page() {
                     onAdd={onAdd}
                     onChange={onChange}
                     input={input}
+                    type="filter"
                 />
             </div>
 

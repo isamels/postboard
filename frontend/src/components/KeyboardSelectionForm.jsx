@@ -2,27 +2,32 @@ export const KeyboardSelectionForm = ({
     onAdd,
     onChange,
     input,
+    type,
 }) => {
     return (
         <div className="m-2">
             <form>
-                <label htmlFor="logic">Logic:</label>
-                <select
-                    name="logic"
-                    id="logic"
-                    value={input.logic || ""}
-                    onChange={onChange}
-                    className="me-3"
-                >
-                    <option value={null}></option>
-                    <option value="AND">AND</option>
-                    <option value="OR">OR</option>
-                </select>
+                {type === "filter" && (
+                    <>
+                        <label htmlFor="logic">Logic:</label>
+                        <select
+                            name="logic"
+                            id="logic"
+                            value={input.logic || ""}
+                            onChange={onChange}
+                            className="me-3"
+                        >
+                            <option value={null}></option>
+                            <option value="AND">AND</option>
+                            <option value="OR">OR</option>
+                        </select>
+                    </>
+                )}
 
-                <label htmlFor="column">Column:</label>
+                <label htmlFor="attribute">Attribute:</label>
                 <select
-                    name="column"
-                    id="column"
+                    name="attribute"
+                    id="attribute"
                     value={input.column || ""}
                     onChange={onChange}
                     className="me-3"
@@ -35,15 +40,19 @@ export const KeyboardSelectionForm = ({
                     <option value="Description">Description</option>
                 </select>
 
-                <label htmlFor="value">Value:</label>
-                <input
-                    type="text"
-                    name="value"
-                    id="value"
-                    value={input.value || ""}
-                    onChange={onChange}
-                    className="me-3 mb-2"
-                />
+                {type === "filter" && (
+                    <>
+                        <label htmlFor="value">Value:</label>
+                        <input
+                            type="text"
+                            name="value"
+                            id="value"
+                            value={input.value || ""}
+                            onChange={onChange}
+                            className="me-3 mb-2"
+                        />
+                    </>
+                )}
             </form>
             <button
                 className="btn btn-secondary"
