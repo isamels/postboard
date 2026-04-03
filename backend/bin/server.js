@@ -1,6 +1,6 @@
 import cors from "cors";
 import express from "express";
-import { accountRouter } from "../controllers/AccountController.js";
+import { router as accountRouter } from "../controllers/AccountController.js";
 import { router as appController } from "../controllers/appController.js";
 import { router as commentController } from "../controllers/CommentController.js";
 import { router as communityController } from "../controllers/CommunityController.js";
@@ -11,6 +11,9 @@ import { router as marketplaceItemController } from "../controllers/MarketplaceI
 import { router as originalController } from "../controllers/OriginalController.js";
 import { router as privateMessageController } from "../controllers/PrivateMessageController.js";
 import { router as repostController } from "../controllers/RepostController.js";
+import { router as usersServiceController } from "../controllers/UsersServicesController.js";
+import { router as keyboardServiceController } from "../controllers/KeyboardServiceController.js";
+import { router as participationController } from "../controllers/ParticipationController.js";
 
 // Load environment variables from .env file
 // Ensure your .env file has the required database credentials.
@@ -38,6 +41,7 @@ app.use("/", appController);
 app.use("/accounts", accountRouter);
 app.use("/keyboards", keyboardController);
 app.use("/communities", communityController);
+app.use("/participants", participationController);
 app.use("/originals", originalController);
 app.use("/reposts", repostController);
 app.use("/comments", commentController);
@@ -45,6 +49,8 @@ app.use("/curations", curationController);
 app.use("/curation-items", curationItemController);
 app.use("/marketplace-items", marketplaceItemController);
 app.use("/private-messages", privateMessageController);
+app.use("/keyboards-stat", keyboardServiceController);
+app.use("/users-stat", usersServiceController);
 
 // ----------------------------------------------------------
 // Starting the server

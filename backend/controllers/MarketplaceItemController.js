@@ -4,6 +4,8 @@ import {
 	deleteMarketplaceItem,
 	getMarketplaceItemById,
 	getMarketplaceItems,
+	getProjectedMarketplaceItems,
+	getSelectedMarkerplaceItems,
 	updateMarketplaceItem,
 } from "../repositories/MarketplaceItemRepository.js";
 
@@ -29,6 +31,38 @@ router.post("/", async (req, res) => {
 	}
 });
 
+// query: { columns: "col1. col2, ..."}
+router.get("/projection", async (req, res) => {
+    try {
+        const { columns } = req.query;
+        const columnsArray = columns.split(",").map(col => col.trim());
+        const projectionResult = await getProjectedMarketplaceItems(columnsArray);
+
+        return res.json(projectionResult);
+    } catch (err) {
+      if (err.message === "invalid columns to project")
+        return res.status(400).json({ error: err.message });
+
+      return res.status(500).json({ error: err.message });
+    }
+});
+
+// query: { "query": {"logic": null, "column": "testing", "value": "test"}}
+router.get("/selection", async (req, res) => {
+    try {
+        const query = JSON.parse(req.query.query);
+
+        if (!query)
+            return res.status(400).json({ error: "no selection query provided" });
+
+        const result = await getSelectedMarkerplaceItems(query);
+
+        return res.json(result);
+    } catch (err) {
+        return res.status(500).json({ error: err.message });
+    }
+});
+
 router.get("/:id", async (req, res) => {
 	const { id } = req.params;
 
@@ -45,13 +79,14 @@ router.get("/", async (req, res) => {
 
 router.put("/:id", async (req, res) => {
 	const { id } = req.params;
-	const { title, description, price } = req.body;
+	const { title, description, price, keyboardId } = req.body;
 
 	const updateResult = await updateMarketplaceItem(
 		id,
 		title,
 		description,
-		price
+		price,
+		keyboardId
 	);
 
 	if (updateResult) {
