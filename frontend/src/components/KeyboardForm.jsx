@@ -67,7 +67,7 @@ export const KeyboardForm = ({
 					Update keyboard
 				</a>
 			) : (
-				<a className={"btn btn-primary me-2"} onClick={onSubmit} href={"/keyboards"}>
+				<a className={"btn btn-primary me-2"} onClick={onSubmit}>
 					Upload
 				</a>
 			)}
