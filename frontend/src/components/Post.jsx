@@ -16,7 +16,7 @@ export const Post = ({
 	return (
 		<a
 			href={"/posts/" + postId + "?repost=" + !!originalPostId}
-			className={"card text-decoration-none"}
+			className={"card text-decoration-none m-1"}
 			style={{ width: "18rem" }}
 		>
 			<img src={media} className="card-img-top" />

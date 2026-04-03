@@ -39,7 +39,7 @@ export default function Page() {
 
     return (
         <div>
-            <p>Create Keyboards Here</p>
+            <h2 className="ms-1 mb-3">Create Keyboard</h2>
             <KeyboardForm
                 onSubmit = {onSubmit}
                 onChange = {onChange}

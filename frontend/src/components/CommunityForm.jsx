@@ -11,21 +11,26 @@ export const CommunityForm = ({ input, setInput }) => {
 	return (
 		<div>
 			<form>
-				<label htmlFor="title">Name</label>
-				<input
-					type="text"
-					name="name"
-					id="name"
-					value={input.name}
-					onChange={onChange}
-				/>
-        <label htmlFor="description">Description</label>
-        <textarea
-          name="description"
-          id="description"
-          value={input.description}
-          onChange={onChange}
-        />
+        <div className="m-2">
+          <label htmlFor="title">Name</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            value={input.name}
+            onChange={onChange}
+          />
+        </div>
+
+        <div className="m-2">
+          <label htmlFor="description">Description</label>
+          <textarea
+            name="description"
+            id="description"
+            value={input.description}
+            onChange={onChange}
+          />
+        </div>
 			</form>
 		</div>
 	);

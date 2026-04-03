@@ -4,6 +4,7 @@ import { CommunityForm } from "@/components/CommunityForm"
 import { ErrorMessage } from "@/components/ErrorMessage"
 import { useAuth } from "@/pages/AuthProvider";
 import { getAccountById } from "@/services/accountService";
+import { selectOriginals, selectReposts } from "@/services/postService"
 import {
   getCommunityById,
   joinCommunity,
@@ -22,7 +23,9 @@ export default function Page() {
   const { user } = useAuth();
   const [account, setAccount] = useState({});
   const [community, setCommunity] = useState({});
-  const [members, setMembers] = useState([{username: "aaaa"}]);
+  const [originals, setOriginals] = useState(null);
+  const [reposts, setReposts] = useState(null);
+  const [members, setMembers] = useState([]);
   const [joined, setJoined] = useState(false);
 	const [input, setInput] = useState({ name: "", description: "" });
   const [error, setError] = useState("");
@@ -41,6 +44,11 @@ export default function Page() {
           setCommunity(community[0]);
           setInput({ name: community[0].name, description: community[0].description });
 
+          const originals = await selectOriginals({ logic: null, column: "communityId", value: id });
+          const reposts = await selectReposts({ logic: null, column: "communityId", value: id });
+          setOriginals(originals);
+          setReposts(reposts);
+
           const members = await getParticipants(id);
           setMembers(members);
           
@@ -51,7 +59,7 @@ export default function Page() {
       initPage();
   }, [id, user, joined]);
 
-  if (!user || !account || !community) {
+  if (!user || !account || !community || originals === null || reposts === null) {
     return;
   }
 
@@ -76,10 +84,15 @@ export default function Page() {
   };
 
   const onUpdate = async () => {
+    if (input.name == "" || input.description == "") {
+      setError("Name and description are required");
+      return;
+    }
+
 		try {
 			const response = await updateCommunity(id, input);
       if (!response.success) {
-        setError("Name and description are required");
+        setError("Could not update");
         return;
       }
 
@@ -104,11 +117,9 @@ export default function Page() {
       <div>
           <h1>{community.name}</h1>
           <h4>{community.description}</h4>
-          
-          {error && <ErrorMessage message={error} />}
 
           {!joined &&
-          <a className={"btn btn-primary"} onClick={onJoin}>Join {community.name}!</a>}
+          <a className={"btn btn-primary "} onClick={onJoin}>Join {community.name}!</a>}
 
           {joined &&
           <>
@@ -126,9 +137,11 @@ export default function Page() {
               </a>
             </>
             }
+          
+            {error && <ErrorMessage message={error} />}
 
             <h3>Community Posts</h3>
-            <PostSection communityId={id}/>
+            <PostSection originals={originals} reposts={reposts} communityId={id}/>
 
             <h3>Community Members</h3>
             <ul>

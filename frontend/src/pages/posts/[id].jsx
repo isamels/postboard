@@ -1,5 +1,6 @@
 import { PostForm } from "@/components/PostForm";
 import { Post } from "@/components/Post";
+import { ErrorMessage } from "@/components/ErrorMessage";
 import { getAccountById } from "@/services/accountService";
 import { getCommunityById, getCommunitiesByAccount } from "@/services/communityService";
 import {
@@ -27,6 +28,7 @@ export default function Page() {
 	const [communities, setCommunities] = useState([]);
 	const [showEdit, setShowEdit] = useState(false);
 	const [showRepost, setShowRepost] = useState(false);
+  const [error, setError] = useState("");
 
 	useEffect(() => {
 		if (!id || !user) {
@@ -116,38 +118,59 @@ export default function Page() {
 		}));
 	};
 
-	const onSubmit = async (e) => {
+	const onSubmitEdit = async (e) => {
+    if (!input.title) {
+      setError("Title is required");
+      return;
+    }
+
+    if (!isRepost && !input.textBody && !input.media) {
+      setError("Description or media is required");
+      return;
+    }
+
 		try {
-			if (showEdit) {
-				if (!isRepost) {
-					await updateOriginal(id, input);
-					setPost({
-						...post,
-						title: input.title,
-						textBody: input.textBody,
-						media: input.media,
-					});
-				} else {
-					await updateRepost(id, input);
-					setPost({
-						...post,
-						title: input.title,
-					});
-				}
+      if (!isRepost) {
+        await updateOriginal(id, input);
+        setPost({
+          ...post,
+          title: input.title,
+          textBody: input.textBody,
+          media: input.media,
+        });
+      } else {
+        await updateRepost(id, input);
+        setPost({
+          ...post,
+          title: input.title,
+        });
+      }
 
-				setShowEdit(false);
-			} else if (showRepost) {
-				await createRepost({
-					title: input.title,
-					accountId: user.id,
-					communityId: input.communityId,
-					originalPostId: id,
-				});
-
-				setShowRepost(false);
-			}
+      setShowEdit(false);
+      setError("");
 		} catch (err) {
-			console.log("something went wrong");
+			setError("Something went wrong");
+		}
+	};
+
+  const onSubmitRepost = async (e) => {
+    if (!input.title) {
+      setError("Title is required");
+      return;
+    }
+
+		try {
+      await createRepost({
+        title: input.title,
+        accountId: user.id,
+        communityId: input.communityId,
+        originalPostId: id,
+      });
+
+			setShowRepost(false);
+      router.push("/posts");
+		} catch (err) {
+			setError("Something went wrong");
 		}
 	};
 
@@ -159,7 +182,7 @@ export default function Page() {
 				await deleteRepost(id);
 			}
 		} catch (err) {
-			console.log("something went wrong");
+			setError("Something went wrong");
 		}
 	};
 
@@ -203,7 +226,7 @@ export default function Page() {
             </>}
 			{showEdit && (
 				<PostForm
-					onSubmit={onSubmit}
+					onSubmit={onSubmitEdit}
 					onChange={onChange}
 					input={input}
 					isRepost={isRepost}
@@ -212,13 +235,16 @@ export default function Page() {
 			)}
 			{showRepost && (
 				<PostForm
-					onSubmit={onSubmit}
+					onSubmit={onSubmitRepost}
 					onChange={onChange}
 					input={input}
 					communities={communities}
 					type="repost"
 				/>
 			)}
+      {error && 
+        <ErrorMessage message={error} />
+      }
 		</div>
 	);
 }

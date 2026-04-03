@@ -146,3 +146,43 @@ export const getSelectedCommunities = async (selectionQuery) => {
         return result.rows.map((row) => new Community(row));
     });
 };
+
+export const getActiveCommunities = async () => {
+  return withOracleDB(async (connection) => {
+		const result = await connection.execute(
+			`SELECT c.COMMUNITYID, c.NAME, c.DESCRIPTION, c.TIMECREATED
+       FROM POST p
+       JOIN COMMUNITY c ON p.COMMUNITYID = c.COMMUNITYID
+       GROUP BY c.COMMUNITYID, c.NAME, c.DESCRIPTION, c.TIMECREATED
+       HAVING COUNT(*) > (SELECT AVG(POSTCOUNT)
+                           FROM (SELECT COUNT(*) AS POSTCOUNT
+                                 FROM POST
+                                 WHERE COMMUNITYID IS NOT NULL
+                                 GROUP BY COMMUNITYID))`
+		);
+
+		return result.rows.map((row) => new Community(row));
+	}).catch(() => {
+		return [];
+	});
+};
+
+export const getTopContributors = async () => {
+  return withOracleDB(async (connection) => {
+		const result = await connection.execute(
+			`SELECT USERNAME
+       FROM ACCOUNT a
+       WHERE NOT EXISTS
+       ((SELECT COMMUNITYID
+         FROM COMMUNITY c)
+         MINUS
+         (SELECT COMMUNITYID
+          FROM POST p
+          WHERE p.ACCOUNTID = a.ACCOUNTID))`
+		);
+
+    return result.rows;
+	}).catch(() => {
+		return [];
+	});
+};
