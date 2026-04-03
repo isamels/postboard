@@ -1,7 +1,7 @@
 import { MarketplaceForm } from "@/components/MarketplaceForm";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { getKeyboards } from "@/services/keyboardService";
-import { createListing } from "@/services/marketplaceItemsService";
+import { createMarketplaceItem } from "@/services/marketplaceItemsService";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/pages/AuthProvider";
 import { useRouter } from "next/router";
@@ -28,7 +28,6 @@ export default function Page() {
 
 		const initPage = async () => {
 			const keyboards = await getKeyboards();
-      console.log(keyboards);
 
 			setKeyboards(keyboards);
 		};
@@ -43,7 +42,7 @@ export default function Page() {
     }
 
 		try {
-			await createListing({ ...input, accountId: user.id });
+			await createMarketplaceItem({ ...input, accountId: user.id });
 
       router.push("/marketplace");
 		} catch (err) {
