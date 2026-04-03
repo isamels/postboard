@@ -43,10 +43,10 @@ export default function Page() {
 				Create Keyboard
 			</a>
             <a className={"btn btn-primary me-2"} href={"/keyboards/filter"}>
-				Find By Filtering
+				Filter Keyboards
 			</a>
             <a className={"btn btn-primary me-2"} href={"/keyboards/projection"}>
-				Show Columns
+				View Attributes
 			</a>
             <a className={"btn btn-primary"} href={"/keyboards/aggregation"}>
 				Get Statistics

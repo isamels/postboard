@@ -55,7 +55,7 @@ export const KeyboardSelectionForm = ({
                 )}
             </form>
             <button
-                className="btn btn-secondary"
+                className="btn btn-secondary mt-2"
                 onClick={onAdd}
             >
                 Add
