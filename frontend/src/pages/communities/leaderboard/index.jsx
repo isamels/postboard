@@ -17,8 +17,8 @@ export default function Page() {
 
 	return (
 		<div>
-			<h1>Top Contributors</h1>
-      <p>These users have posted at least once in every community. Applaud!</p>
+			<h2 className="ms-1 mb-3">Top Contributors</h2>
+      <p className="ms-1 mb-3">These users have posted at least once in every community. Applaud!</p>
       <ul>
         {topContributors.map((account) => (
           <li>{account.USERNAME}</li>

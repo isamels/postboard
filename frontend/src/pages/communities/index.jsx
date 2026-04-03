@@ -57,7 +57,7 @@ export default function Page() {
 				Create Community
 			</a>
       <a className={"btn btn-outline-warning me-2"} href={"/communities/leaderboard"}>
-				Discover Top Contributors
+				Leaderboard | Top Contributors
 			</a>
       {!showActive &&
         <a className={"btn btn-outline-light me-2"} onClick={viewActive}>

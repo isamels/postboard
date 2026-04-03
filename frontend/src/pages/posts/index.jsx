@@ -36,7 +36,7 @@ export default function Page() {
 				Create Post
 			</a>
       <a className={"btn btn-outline-warning me-2"} href={"/posts/leaderboard"}>
-				Leaderboard
+				Leaderboard | Top Posters
 			</a>
 			<PostSection originals={originals} reposts={reposts}/>
 		</div>

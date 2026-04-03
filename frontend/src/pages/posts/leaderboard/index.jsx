@@ -17,10 +17,10 @@ export default function Page() {
 
 	return (
 		<div>
-			<h1>Leaderboard</h1>
+			<h2 className="ms-1 mb-3">Top Posters</h2>
       <ol>
         {topPosters.map((account) => (
-          <li>{account.USERNAME} with {account.POSTCOUNT} posts!</li>
+          <li className="ms-1 mb-3">{account.USERNAME} with {account.POSTCOUNT} posts!</li>
         ))}
       </ol>
       <a className={"btn btn-outline-warning ms-1 m-2"} href={"/posts"}>
